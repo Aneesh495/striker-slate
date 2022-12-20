@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/ss-math",
     "crates/ss-rules",
+    "crates/ss-physics",
 ]
 
 [workspace.package]
