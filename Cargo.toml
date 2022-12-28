@@ -4,6 +4,7 @@ members = [
     "crates/ss-math",
     "crates/ss-rules",
     "crates/ss-physics",
+    "crates/ss-oracle",
 ]
 
 [workspace.package]

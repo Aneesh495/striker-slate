@@ -11,8 +11,9 @@ pub mod surface;
 pub mod toi;
 
 pub use engine::{
-    build_initial_bodies, simulate_shot, EnergyLedger, PhysicsBody, PhysicsConfig, ShotTrace,
-    ShotTraceFrame, SimStats,
+    build_initial_bodies, simulate_bodies_raw, simulate_shot, simulate_shot_on_board,
+    EnergyLedger, PhysicsBody, PhysicsConfig, ShotTrace, ShotTraceFrame, SimStats,
+    STRIKER_BODY_INDEX, TOTAL_BODIES,
 };
 pub use error::PhysicsError;
 pub use geometry::{pocket_centers, BoardBoundaryHit, PocketCaptureCheck};

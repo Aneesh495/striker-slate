@@ -279,6 +279,8 @@ pub fn simulate_bodies_raw(
             }
             let spd = bodies[i].vel.norm();
             if spd < stop_thresh {
+                let v = bodies[i].vel.to_f64_pair();
+                friction_work += 0.5 * bodies[i].mass_g.to_f64() * (v.0 * v.0 + v.1 * v.1);
                 bodies[i].vel = Vec2Fx::ZERO;
                 continue;
             }
@@ -419,27 +421,12 @@ pub fn simulate_bodies_raw(
                         resolve_disk_contact_cluster(&mut bodies, a, b, &config.surface);
                     disk_collisions += cluster_contacts.max(1);
                     collision_dissipation += diss;
-                    // Micro-step if dt == 0 to break degenerate simultaneous ties
-                    if dt == Fixed::ZERO {
-                        let tiny = Fixed::from_f64(1e-5);
-                        for idx in [a, b] {
-                            if bodies[idx].active && bodies[idx].vel != Vec2Fx::ZERO {
-                                bodies[idx].pos += bodies[idx].vel * tiny;
-                            }
-                        }
-                        t_now += tiny;
-                    }
                 }
                 ToiEventKind::Wall { body, hit } => {
                     rail_collisions += 1;
                     let diss =
                         resolve_wall_impulse(&mut bodies[body], spec, &config.surface, hit);
                     collision_dissipation += diss;
-                    if dt == Fixed::ZERO && bodies[body].active && bodies[body].vel != Vec2Fx::ZERO {
-                        let tiny = Fixed::from_f64(1e-5);
-                        bodies[body].pos += bodies[body].vel * tiny;
-                        t_now += tiny;
-                    }
                 }
                 ToiEventKind::PocketCapture { body, pocket_index } => {
                     let b = &mut bodies[body];

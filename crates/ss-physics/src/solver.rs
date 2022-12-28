@@ -72,8 +72,8 @@ pub fn resolve_disk_contact_cluster(
     profile: &SurfaceProfile,
 ) -> (u32, f64) {
     let n = bodies.len();
-    // Collect active contact pairs within tight proximity tolerance of touching disks
-    let touch_tol = 0.035_f64;
+    // Collect active contact pairs within tight physical contact tolerance (20 microns)
+    let touch_tol = 0.002_f64;
     let mut visited = vec![false; n];
     let mut queue = vec![seed_a, seed_b];
     visited[seed_a] = true;
@@ -155,60 +155,101 @@ pub fn resolve_disk_contact_cluster(
 
     let e = profile.restitution_disk.to_f64();
     let mu_c = profile.contact_friction_mu.to_f64();
-    let mut jn_acc = vec![0.0_f64; contacts.len()];
-    let mut jt_acc = vec![0.0_f64; contacts.len()];
+    let run_pgs = |restitution: f64, initial_v: &[(f64, f64)]| -> Vec<(f64, f64)> {
+        let mut v = initial_v.to_vec();
+        let mut jn_acc = vec![0.0_f64; contacts.len()];
+        let mut jt_acc = vec![0.0_f64; contacts.len()];
+        let target_vn: Vec<f64> = contacts
+            .iter()
+            .map(|&(a, b, nx, ny, _, _)| {
+                let rvx = v[b].0 - v[a].0;
+                let rvy = v[b].1 - v[a].1;
+                let vn = rvx * nx + rvy * ny;
+                if vn < -1e-6 { -restitution * vn } else { 0.0 }
+            })
+            .collect();
+        let iterations = if contacts.len() == 1 { 1 } else { 24 };
+        for _ in 0..iterations {
+            for (c_idx, &(a, b, nx, ny, _, _)) in contacts.iter().enumerate() {
+                let w_sum = inv_m[a] + inv_m[b];
+                if w_sum <= 0.0 {
+                    continue;
+                }
+                let rvx = v[b].0 - v[a].0;
+                let rvy = v[b].1 - v[a].1;
+                let vn = rvx * nx + rvy * ny;
 
-    // Record initial approaching normal velocity for restitution target
-    let target_vn: Vec<f64> = contacts
-        .iter()
-        .map(|&(a, b, nx, ny, _, _)| {
-            let rvx = vel_f[b].0 - vel_f[a].0;
-            let rvy = vel_f[b].1 - vel_f[a].1;
-            let vn = rvx * nx + rvy * ny;
-            if vn < -1e-6 { -e * vn } else { 0.0 }
-        })
-        .collect();
+                let d_jn = (target_vn[c_idx] - vn) / w_sum;
+                let old_jn = jn_acc[c_idx];
+                let new_jn = (old_jn + d_jn).max(0.0);
+                let applied_jn = new_jn - old_jn;
+                jn_acc[c_idx] = new_jn;
 
-    let iterations = if contacts.len() == 1 { 1 } else { 24 };
-    for _ in 0..iterations {
-        for (c_idx, &(a, b, nx, ny, _, _)) in contacts.iter().enumerate() {
-            let w_sum = inv_m[a] + inv_m[b];
-            if w_sum <= 0.0 {
-                continue;
+                v[a].0 -= applied_jn * inv_m[a] * nx;
+                v[a].1 -= applied_jn * inv_m[a] * ny;
+                v[b].0 += applied_jn * inv_m[b] * nx;
+                v[b].1 += applied_jn * inv_m[b] * ny;
+
+                if mu_c > 0.0 {
+                    let tx = -ny;
+                    let ty = nx;
+                    let rvx2 = v[b].0 - v[a].0;
+                    let rvy2 = v[b].1 - v[a].1;
+                    let vt = rvx2 * tx + rvy2 * ty;
+                    let d_jt = -vt / w_sum;
+                    let limit = mu_c * jn_acc[c_idx];
+                    let old_jt = jt_acc[c_idx];
+                    let new_jt = (old_jt + d_jt).clamp(-limit, limit);
+                    let applied_jt = new_jt - old_jt;
+                    jt_acc[c_idx] = new_jt;
+
+                    v[a].0 -= applied_jt * inv_m[a] * tx;
+                    v[a].1 -= applied_jt * inv_m[a] * ty;
+                    v[b].0 += applied_jt * inv_m[b] * tx;
+                    v[b].1 += applied_jt * inv_m[b] * ty;
+                }
             }
-            let rvx = vel_f[b].0 - vel_f[a].0;
-            let rvy = vel_f[b].1 - vel_f[a].1;
-            let vn = rvx * nx + rvy * ny;
+        }
+        v
+    };
 
-            let d_jn = (target_vn[c_idx] - vn) / w_sum;
-            let old_jn = jn_acc[c_idx];
-            let new_jn = (old_jn + d_jn).max(0.0);
-            let applied_jn = new_jn - old_jn;
-            jn_acc[c_idx] = new_jn;
+    let v_elastic = run_pgs(e, &vel_f);
+    let cluster_ke = |v: &[(f64, f64)]| -> f64 {
+        cluster
+            .iter()
+            .map(|&idx| {
+                let m = bodies[idx].mass_g.to_f64();
+                0.5 * m * (v[idx].0 * v[idx].0 + v[idx].1 * v[idx].1)
+            })
+            .sum()
+    };
 
-            vel_f[a].0 -= applied_jn * inv_m[a] * nx;
-            vel_f[a].1 -= applied_jn * inv_m[a] * ny;
-            vel_f[b].0 += applied_jn * inv_m[b] * nx;
-            vel_f[b].1 += applied_jn * inv_m[b] * ny;
-
-            if mu_c > 0.0 {
-                let tx = -ny;
-                let ty = nx;
-                let rvx2 = vel_f[b].0 - vel_f[a].0;
-                let rvy2 = vel_f[b].1 - vel_f[a].1;
-                let vt = rvx2 * tx + rvy2 * ty;
-                let d_jt = -vt / w_sum;
-                let limit = mu_c * jn_acc[c_idx];
-                let old_jt = jt_acc[c_idx];
-                let new_jt = (old_jt + d_jt).clamp(-limit, limit);
-                let applied_jt = new_jt - old_jt;
-                jt_acc[c_idx] = new_jt;
-
-                vel_f[a].0 -= applied_jt * inv_m[a] * tx;
-                vel_f[a].1 -= applied_jt * inv_m[a] * ty;
-                vel_f[b].0 += applied_jt * inv_m[b] * tx;
-                vel_f[b].1 += applied_jt * inv_m[b] * ty;
+    let ke_elastic = cluster_ke(&v_elastic);
+    if ke_elastic <= ke_before + 1e-9 || contacts.len() == 1 {
+        vel_f = v_elastic;
+    } else {
+        // Thermodynamic passivity projection: blend from inelastic (e=0) toward elastic
+        let v_inelastic = run_pgs(0.0, &vel_f);
+        let mut lo = 0.0_f64;
+        let mut hi = 1.0_f64;
+        for _ in 0..32 {
+            let mid = 0.5 * (lo + hi);
+            let mut ke_mid = 0.0;
+            for &idx in &cluster {
+                let m = bodies[idx].mass_g.to_f64();
+                let vx = v_inelastic[idx].0 * (1.0 - mid) + v_elastic[idx].0 * mid;
+                let vy = v_inelastic[idx].1 * (1.0 - mid) + v_elastic[idx].1 * mid;
+                ke_mid += 0.5 * m * (vx * vx + vy * vy);
             }
+            if ke_mid <= ke_before {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        for &idx in &cluster {
+            vel_f[idx].0 = v_inelastic[idx].0 * (1.0 - lo) + v_elastic[idx].0 * lo;
+            vel_f[idx].1 = v_inelastic[idx].1 * (1.0 - lo) + v_elastic[idx].1 * lo;
         }
     }
 
