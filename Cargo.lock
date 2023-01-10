@@ -198,6 +198,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "ss-learn"
+version = "0.1.0"
+dependencies = [
+ "rayon",
+ "serde",
+ "serde_json",
+ "ss-math",
+ "ss-physics",
+ "ss-rules",
+ "ss-search",
+]
+
+[[package]]
 name = "ss-math"
 version = "0.1.0"
 dependencies = [
