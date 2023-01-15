@@ -7,6 +7,8 @@ members = [
     "crates/ss-oracle",
     "crates/ss-search",
     "crates/ss-learn",
+    "crates/ss-calibrate",
+    "crates/ss-net",
 ]
 
 [workspace.package]
