@@ -9,6 +9,8 @@ members = [
     "crates/ss-learn",
     "crates/ss-calibrate",
     "crates/ss-net",
+    "crates/ss-verify",
+    "crates/ss-cli",
 ]
 
 [workspace.package]

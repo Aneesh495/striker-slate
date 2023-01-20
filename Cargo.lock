@@ -216,6 +216,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "ss-cli"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ss-calibrate",
+ "ss-learn",
+ "ss-math",
+ "ss-net",
+ "ss-oracle",
+ "ss-physics",
+ "ss-rules",
+ "ss-search",
+ "ss-verify",
+]
+
+[[package]]
 name = "ss-learn"
 version = "0.1.0"
 dependencies = [
@@ -296,6 +313,23 @@ dependencies = [
  "ss-math",
  "ss-physics",
  "ss-rules",
+]
+
+[[package]]
+name = "ss-verify"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ss-calibrate",
+ "ss-learn",
+ "ss-math",
+ "ss-net",
+ "ss-oracle",
+ "ss-physics",
+ "ss-rules",
+ "ss-search",
+ "thiserror",
 ]
 
 [[package]]

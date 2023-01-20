@@ -121,8 +121,21 @@ pub fn simulate_oracle_analytic(
         if max_v < stop_thresh {
             break;
         }
-        // Adaptive substep capping spatial advance to <= 0.004 cm per substep
-        let dt = dt_step_s.min(0.004 / max_v).min(max_time_s - t).max(1e-6);
+        // Adaptive substep: fine 0.008 cm resolution when disks are close, larger step when well-separated
+        let mut min_gap = 10.0_f64;
+        for i in 0..bodies.len() {
+            if !bodies[i].active { continue; }
+            for j in (i + 1)..bodies.len() {
+                if !bodies[j].active { continue; }
+                let g = (bodies[j].x - bodies[i].x).hypot(bodies[j].y - bodies[i].y)
+                    - (bodies[i].radius + bodies[j].radius);
+                if g < min_gap {
+                    min_gap = g;
+                }
+            }
+        }
+        let spatial_cap = if min_gap < 0.25 { 0.008 } else { (0.4 * min_gap).min(0.15) };
+        let dt = dt_step_s.min(spatial_cap / max_v).min(max_time_s - t).max(1e-5);
 
         let mut any_moving = false;
         for b in &mut bodies {
