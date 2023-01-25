@@ -1,0 +1,13 @@
+//! Acceptance campaign runner (G01-G06), independent evidence verifier,
+//! and semantic negative control suite for Striker Slate.
+
+pub mod campaign;
+pub mod neg_controls;
+pub mod verifier;
+
+pub use campaign::{
+    run_acceptance_campaign, run_ranked_tournament, AcceptanceBundleManifest,
+    CampaignConfig, GateStatus, PortfolioDemoReport, TournamentReport, TournamentStanding,
+};
+pub use neg_controls::{run_negative_controls, NegControlCase, NegControlKind, NegControlReport};
+pub use verifier::{verify_acceptance_bundle, VerificationReport, VerifyError};
