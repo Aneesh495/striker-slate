@@ -2,7 +2,6 @@ use serde::{Deserialize, Serialize};
 use ss_math_types::Vec2Fx;
 
 mod ss_math_types {
-    pub use crate::fixed::Fixed;
     pub use crate::vec2::Vec2Fx;
 }
 
