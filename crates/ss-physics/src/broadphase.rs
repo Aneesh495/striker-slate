@@ -1,7 +1,7 @@
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 
-use ss_math::{Aabb2, Bvh2D, Fixed, SpatialItem, Vec2Fx};
+use ss_math::{Aabb2, Bvh2D, Fixed, SpatialItem};
 
 use crate::engine::PhysicsBody;
 use crate::toi::ToiCandidate;
