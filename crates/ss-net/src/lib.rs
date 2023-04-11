@@ -1,12 +1,16 @@
 //! Authoritative Carrom multiplayer game server, versioned wire contracts,
 //! crash-safe replay journaling, reconnect recovery, and HTTP/WebSocket transport.
 
+pub mod admin_metrics;
 pub mod journal;
+pub mod lobby;
 pub mod protocol;
 pub mod room;
 pub mod server;
 
+pub use admin_metrics::{export_replay_as_csn, ServerMetricsSnapshot};
 pub use journal::{JournalEntry, MatchJournal};
+pub use lobby::{PlayerRating, RatingLedger};
 pub use protocol::{
     BotSuggestReq, BotSuggestResp, CreateRoomReq, CreateRoomResp, NetError, PieceView,
     ReplayExportResp, RoomSnapshotView, ShotFrameView, SubmitShotReq, SubmitShotResp,
