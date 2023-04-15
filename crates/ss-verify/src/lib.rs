@@ -3,6 +3,7 @@
 
 pub mod campaign;
 pub mod neg_controls;
+pub mod stress_tests;
 pub mod verifier;
 
 pub use campaign::{
@@ -10,4 +11,5 @@ pub use campaign::{
     CampaignConfig, GateStatus, PortfolioDemoReport, TournamentReport, TournamentStanding,
 };
 pub use neg_controls::{run_negative_controls, NegControlCase, NegControlKind, NegControlReport};
+pub use stress_tests::{run_net_stress_checks, StressSuiteReport};
 pub use verifier::{verify_acceptance_bundle, VerificationReport, VerifyError};
