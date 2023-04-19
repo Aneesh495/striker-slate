@@ -69,7 +69,7 @@ pub fn resolve_spin_coupled_impact(
         + 0.5 * spin_b.inertia_g_cm2 * spin_b.omega_rad_s * spin_b.omega_rad_s;
 
     let vt_cm = (vbx - vax) * t.0 + (vby - vay) * t.1;
-    let vt_contact = vt_cm + spin_b.omega_rad_s * rb + spin_a.omega_rad_s * ra;
+    let vt_contact = vt_cm - spin_b.omega_rad_s * rb - spin_a.omega_rad_s * ra;
 
     let inv_m_t = (1.0 / ma)
         + (1.0 / mb)

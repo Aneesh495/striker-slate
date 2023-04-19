@@ -3,6 +3,7 @@
 //! cluster resolution, Coulomb surface friction, pocket capture, and trace logging.
 
 pub mod broadphase;
+pub mod contact_graph;
 pub mod engine;
 pub mod error;
 pub mod friction;
@@ -10,11 +11,14 @@ pub mod geometry;
 pub mod pocket_lip;
 pub mod solver;
 pub mod spin;
+pub mod spin_engine;
 pub mod surface;
+pub mod swept_ccd;
 pub mod toi;
 pub mod trace_export;
 
 pub use broadphase::{BroadphaseScheduler, ScheduledToi};
+pub use contact_graph::{ContactEdge, ContactWaveGraph};
 pub use engine::{
     build_initial_bodies, simulate_bodies_raw, simulate_shot, simulate_shot_on_board,
     EnergyLedger, PhysicsBody, PhysicsConfig, ShotTrace, ShotTraceFrame, SimStats,
@@ -24,5 +28,7 @@ pub use error::PhysicsError;
 pub use geometry::{pocket_centers, BoardBoundaryHit, PocketCaptureCheck};
 pub use pocket_lip::{evaluate_pocket_rim_interaction, PocketRimOutcome};
 pub use spin::{resolve_spin_coupled_impact, DiskSpinState};
+pub use spin_engine::{simulate_shot_with_spin, SpinBodySnapshot, SpinShotResult};
 pub use surface::{SurfaceField, SurfaceProfile, SurfaceProfileKind};
+pub use swept_ccd::{query_corner_fillet_toi, CornerFilletHit};
 pub use trace_export::{export_compact_trace, CompactTraceExport};
