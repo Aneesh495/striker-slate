@@ -6,10 +6,13 @@ pub mod coach_rules;
 pub mod error;
 pub mod events;
 pub mod fsm;
+pub mod match_history;
 pub mod notation;
 pub mod placement;
 pub mod puzzles;
+pub mod puzzles_pack;
 pub mod replay;
+pub mod rules_audit;
 pub mod spec;
 pub mod tournament_rules;
 
@@ -22,12 +25,15 @@ pub use events::{
 pub use fsm::{
     BoardEndReason, DueState, MatchPhase, MatchState, QueenState, RuleAuditEvent, TurnResolution,
 };
+pub use match_history::{summarize_replay_analytics, BoardScorecard, MatchAnalyticsSummary};
 pub use notation::{CsnDocument, CsnMove};
 pub use placement::{
     baseline_world_pos, legal_baseline_intervals, nearest_legal_baseline_param,
     validate_striker_placement, BaselineInterval, PlacementCheck,
 };
 pub use puzzles::{builtin_puzzles, evaluate_puzzle_outcome, PuzzleObjective, PuzzleSpec};
+pub use puzzles_pack::{extended_puzzle_pack, generate_procedural_puzzle, PuzzlePackStats};
 pub use replay::{BoardSnapshotV1, MatchReplayV1, ReplayTurnV1};
+pub use rules_audit::audit_match_invariants;
 pub use spec::{BoardSpec, GameMode, RulesProfile, RulesProfileKind, RULES_SCHEMA_VERSION};
 pub use tournament_rules::{BracketPlayer, PairedFixture, TournamentBracket};
