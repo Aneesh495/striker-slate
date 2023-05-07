@@ -3,9 +3,12 @@
 
 pub mod bot;
 pub mod candidates;
+pub mod carom_patterns;
 pub mod endgame_tree;
 pub mod opening_book;
 pub mod optimizer;
+pub mod rollout_policy;
+pub mod three_ball_combo;
 pub mod two_rail_bank;
 pub mod utility;
 
@@ -15,8 +18,14 @@ pub use bot::{
 pub use candidates::{
     generate_candidates, BankPathInfo, CandidateFamily, ShotCandidate,
 };
+pub use carom_patterns::{
+    analyze_tactical_patterns, generate_defensive_dislodge_candidates, ClusterZone, PocketHanger,
+    TacticalPatternSummary,
+};
 pub use endgame_tree::EndgameTreeSolver;
 pub use opening_book::{default_break_book, BreakBookEntry};
 pub use optimizer::{optimize_shot_continuous, CandidateEvaluation, OptimizationReport};
+pub use rollout_policy::{allocate_rollouts_ucb1, UcbArmStats};
+pub use three_ball_combo::generate_three_ball_combo_candidates;
 pub use two_rail_bank::generate_two_rail_bank_candidates;
 pub use utility::{evaluate_board_utility, exact_endgame_value};
