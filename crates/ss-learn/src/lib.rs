@@ -3,7 +3,9 @@
 //! evaluation under deterministic and noisy physics.
 
 pub mod ablation;
+pub mod attention;
 pub mod curriculum;
+pub mod dataset_export;
 pub mod diagnostics;
 pub mod eval;
 pub mod features;
@@ -11,9 +13,12 @@ pub mod network;
 pub mod optim;
 pub mod replay_buffer;
 pub mod splits;
+pub mod td_lambda;
 
 pub use ablation::{run_curriculum_ablation, AblationEntry, AblationSuiteReport};
+pub use attention::{AttnCache, AttnGrads, SelfAttentionBlock};
 pub use curriculum::{train_single_seed, CurriculumConfig, EpochMetric, SeedTrainingResult};
+pub use dataset_export::{export_split_manifest_jsonl, FeatureScaler};
 pub use diagnostics::{compute_model_diagnostics, CalibrationBin, ModelDiagnosticsReport};
 pub use eval::{
     choose_learned_shot, evaluate_multi_seed_campaign, AdverseMatchupRecord, MatchupStats,
@@ -27,3 +32,4 @@ pub use network::{ForwardCache, ModelWeightsV1, PolicyValueNet};
 pub use optim::AdamW;
 pub use replay_buffer::{BufferStats, PrioritizedReplayBuffer, SelfPlayExperience};
 pub use splits::{build_frozen_splits, FrozenLayout, SplitRegistryV1};
+pub use td_lambda::{compute_gae_advantages, run_self_play_episode, SelfPlayEpisodeSummary, SelfPlayStep};
