@@ -4,6 +4,8 @@
 pub mod analytic;
 pub mod compare;
 pub mod exact_two_body;
+pub mod multi_step_rk4;
+pub mod plot_data;
 pub mod regression_suite;
 pub mod scenarios;
 pub mod sensitivity;
@@ -14,6 +16,8 @@ pub use compare::{
     RegimeSummary, ScenarioDelta,
 };
 pub use exact_two_body::{verify_closed_form_two_body, ExactTwoBodyVerification};
+pub use multi_step_rk4::{simulate_soft_contact_rk4, Rk4OracleResult};
+pub use plot_data::{summarize_oracle_distributions, HistogramBin, OraclePlotSummary};
 pub use regression_suite::{run_symmetry_invariance_checks, SymmetryCheckResult};
 pub use scenarios::{generate_scenarios, OracleScenario, ScenarioRegime};
 pub use sensitivity::{measure_break_sensitivity, SensitivityProbe};
