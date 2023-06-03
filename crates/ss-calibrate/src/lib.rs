@@ -2,7 +2,9 @@
 //! from consented high-frame-rate physical Carrom trials.
 
 pub mod pipeline;
+pub mod pocket_cal;
 pub mod profile_fit;
+pub mod synth_video_gen;
 pub mod video_track;
 
 pub use pipeline::{
@@ -10,5 +12,7 @@ pub use pipeline::{
     CalibrationError, CalibrationFit, CalibrationMeasurement, CalibrationReport,
     MeasurementOrigin,
 };
+pub use pocket_cal::{sweep_pocket_capture_envelope, PocketEnvelopeReport, PocketEnvelopeSample};
 pub use profile_fit::{build_calibrated_surface_profile, CalibratedProfileSummary};
+pub use synth_video_gen::synthesize_high_fps_slide_track;
 pub use video_track::{fit_deceleration_from_video_track, DecelerationCurveFit, VideoTrackFrame};
