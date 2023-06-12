@@ -276,7 +276,8 @@ impl RoomManager {
         physics_cfg.record_trajectory_frames = true;
 
         let state = if let Some(ref pid) = req.puzzle_id {
-            let puzzles = builtin_puzzles(&spec);
+            let mut puzzles = builtin_puzzles(&spec);
+            puzzles.extend(ss_rules::extended_puzzle_pack(&spec));
             let puz = puzzles
                 .into_iter()
                 .find(|p| &p.id == pid)
@@ -498,6 +499,92 @@ impl RoomManager {
             replay,
             digest,
         })
+    }
+
+    pub fn create_custom_room_from_req(
+        &self,
+        req: crate::protocol_v2::CustomBoardReq,
+    ) -> Result<CreateRoomResp, NetError> {
+        let spec = BoardSpec::icf_standard();
+        let mut board = BoardState::empty_off_board();
+        for pv in &req.pieces {
+            if (pv.id as usize) < ss_rules::PieceId::TOTAL_PIECES {
+                let pid = ss_rules::PieceId(pv.id);
+                board.pieces[pv.id as usize] = ss_rules::PieceState {
+                    id: pid,
+                    color: pid.color(),
+                    pos: ss_math::Vec2Fx::from_f64(pv.x_cm, pv.y_cm),
+                    on_board: pv.on_board,
+                    pocketed_by: if pv.on_board { None } else { Some(Seat::South) },
+                };
+            }
+        }
+        let state = MatchState::from_custom_board(
+            GameMode::TrainingPuzzle,
+            spec,
+            RulesProfile::training_puzzle(),
+            board.clone(),
+            req.active_seat,
+            req.queen_state,
+        )?;
+        let surface = match req.surface_profile.as_str() {
+            "club-standard" => SurfaceProfile::club_standard(),
+            "worn-dry" => SurfaceProfile::worn_dry(),
+            _ => SurfaceProfile::tournament_powdered(),
+        };
+        let mut physics_cfg = PhysicsConfig::default();
+        physics_cfg.surface = surface;
+        physics_cfg.record_trajectory_frames = true;
+
+        let mut store = self.inner.lock().unwrap();
+        store.counter += 1;
+        let room_id = format!("ss-{:04x}", store.counter);
+        let mut seat_tokens = HashMap::new();
+        let mut token_list = Vec::new();
+        for seat in Seat::ALL {
+            let tok = sha256_hex(format!("{room_id}-{}", seat.label()).as_bytes())[..16].to_string();
+            seat_tokens.insert(seat, tok.clone());
+            token_list.push((seat, tok));
+        }
+        let room = AuthoritativeRoom {
+            room_id: room_id.clone(),
+            seat_tokens,
+            state,
+            initial_board: board,
+            physics_cfg,
+            noise_profile: ShotNoiseProfile::zero(),
+            enable_aim_noise: false,
+            bot_cfg: Some(BotConfig::from_difficulty(
+                BotDifficulty::Master,
+                BotStrategy::NoiseAwareSearch,
+            )),
+            rng: ChaCha8Rng::from_seed(20261222),
+            seq: 0,
+            turns: Vec::new(),
+            last_frames: Vec::new(),
+            last_audit_events: Vec::new(),
+            seq_cache: HashMap::new(),
+        };
+        let snapshot = room.to_snapshot();
+        store.rooms.insert(room_id.clone(), room);
+        Ok(CreateRoomResp {
+            room_id,
+            seat_tokens: token_list,
+            snapshot,
+        })
+    }
+
+    pub fn analyze_room(&self, room_id: &str) -> Result<crate::protocol_v2::RoomAnalysisResp, NetError> {
+        let store = self.inner.lock().unwrap();
+        let room = store
+            .rooms
+            .get(room_id)
+            .ok_or_else(|| NetError::RoomNotFound {
+                room_id: room_id.to_string(),
+            })?;
+        let replay = MatchReplayV1::from_initial_state(&room.state, room.turns.clone());
+        let csn = crate::admin_metrics::export_replay_as_csn(room_id, &replay);
+        Ok(crate::protocol_v2::compute_room_patterns(&room.state, room_id, csn))
     }
 }
 

@@ -169,8 +169,19 @@ fn route_http(
         return json_ok(&json!({ "ok": true, "service": "striker-slate" }));
     }
     if method == "GET" && path == "/api/puzzles" {
-        let puzzles = builtin_puzzles(&BoardSpec::icf_standard());
+        let mut puzzles = builtin_puzzles(&BoardSpec::icf_standard());
+        puzzles.extend(ss_rules::extended_puzzle_pack(&BoardSpec::icf_standard()));
         return json_ok(&puzzles);
+    }
+    if method == "POST" && path == "/api/rooms/custom" {
+        let req: crate::protocol_v2::CustomBoardReq = match serde_json::from_slice(body) {
+            Ok(r) => r,
+            Err(e) => return json_err("400 Bad Request", &format!("invalid JSON: {e}")),
+        };
+        return match crate::protocol_v2::create_custom_board_room(mgr, req) {
+            Ok(resp) => json_ok(&resp),
+            Err(e) => net_err_resp(e),
+        };
     }
     if method == "POST" && path == "/api/rooms" {
         let req: CreateRoomReq = match serde_json::from_slice(body) {
@@ -247,6 +258,12 @@ fn route_http(
                 }
                 ("GET", "replay") => {
                     return match mgr.export_replay(room_id) {
+                        Ok(resp) => json_ok(&resp),
+                        Err(e) => net_err_resp(e),
+                    };
+                }
+                ("GET", "analysis") => {
+                    return match mgr.analyze_room(room_id) {
                         Ok(resp) => json_ok(&resp),
                         Err(e) => net_err_resp(e),
                     };

@@ -5,6 +5,7 @@ pub mod admin_metrics;
 pub mod journal;
 pub mod lobby;
 pub mod protocol;
+pub mod protocol_v2;
 pub mod rate_limit;
 pub mod room;
 pub mod server;
@@ -17,6 +18,7 @@ pub use protocol::{
     ReplayExportResp, RoomSnapshotView, ShotFrameView, SubmitShotReq, SubmitShotResp,
     SyncDeltaResp, NET_PROTOCOL_VERSION,
 };
+pub use protocol_v2::{create_custom_board_room, CustomBoardReq, RoomAnalysisResp};
 pub use rate_limit::TokenBucketLimiter;
 pub use room::{AuthoritativeRoom, RoomManager};
 pub use server::{serve_blocking, ServerConfig};

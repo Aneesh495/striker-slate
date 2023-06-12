@@ -52,8 +52,8 @@ pub fn sweep_pocket_capture_envelope(
             let start_x = 24.0 - off * 0.7071;
             let start_y = 24.0 + off * 0.7071;
             bodies[0].pos = Vec2Fx::from_f64(start_x, start_y);
-            let dx = (pk.0 - 24.0);
-            let dy = (pk.1 - 24.0);
+            let dx = pk.0 - 24.0;
+            let dy = pk.1 - 24.0;
             let n = dx.hypot(dy).max(1e-6);
             bodies[0].vel = Vec2Fx::from_f64(spd * dx / n, spd * dy / n);
             bodies[STRIKER_BODY_INDEX].active = false;
