@@ -1,3 +1,5 @@
+mod commands;
+
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -55,6 +57,11 @@ fn print_usage() {
          \tacceptance                 Execute full G01-G06 acceptance campaign\n\
          \tverify                     Independently verify acceptance bundle\n\
          \tneg-controls               Run semantic negative control suite against verifier\n\
+         \tplay                       Run ASCII headless Carrom bot match demo\n\
+         \tpuzzle                     Solve built-in & extended ICF puzzle suite\n\
+         \tablation                   Run controlled ML curriculum ablation suite\n\
+         \tfuzz                       Run adversarial input fuzzing & network stress checks\n\
+         \treplay-inspect             Verify a MatchReplayV1 JSON file and emit CSN + analytics\n\
          \tserve                      Launch authoritative HTTP/WebSocket tabletop server\n"
     );
 }
@@ -230,6 +237,22 @@ fn main() -> ExitCode {
                         Err("at least one semantic negative control was not rejected".to_string())
                     }
                 })
+        }
+        "play" => {
+            let plies: usize = flag_value(&args, "--plies")
+                .and_then(|s| s.parse().ok())
+                .unwrap_or(10);
+            commands::run_headless_play_demo(&spec, plies, 20261222)
+        }
+        "puzzle" => commands::run_puzzle_suite_cli(&spec),
+        "ablation" => {
+            let out = PathBuf::from(flag_value(&args, "--out").unwrap_or("evidence/ablation_report.json"));
+            commands::run_ablation_cli(&spec, &out)
+        }
+        "fuzz" => commands::run_fuzz_and_stress_cli(),
+        "replay-inspect" => {
+            let p = PathBuf::from(flag_value(&args, "--file").unwrap_or("evidence/acceptance_bundle/g01_replays.json"));
+            commands::inspect_replay_cli(&p)
         }
         "serve" => {
             let host = flag_value(&args, "--host").unwrap_or("127.0.0.1").to_string();
