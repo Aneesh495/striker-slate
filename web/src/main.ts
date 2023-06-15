@@ -1,8 +1,13 @@
 import { StrikerApiClient } from "./api.js";
+import { CarromAudioEngine } from "./audio_haptics.js";
 import { AimOverlayState, CarromBoardRenderer } from "./board.js";
+import { fetchRoomAnalysis } from "./csn_drawer.js";
+import { createEmptyEditorState, placeNextAvailablePiece } from "./editor.js";
 import { BoardInputController } from "./input.js";
+import { renderShotTelemetrySvg } from "./telemetry_panel.js";
 import {
   BotDifficulty,
+  BotSuggestResp,
   GameMode,
   RoomSnapshotView,
   RulesProfileKind,
@@ -18,6 +23,9 @@ function byId<T extends HTMLElement>(id: string): T {
 
 class StrikerSlateApp {
   private api = new StrikerApiClient();
+  private audio = new CarromAudioEngine();
+  private editorState = createEmptyEditorState();
+  private lastBotSug: BotSuggestResp | null = null;
   private canvas = byId<HTMLCanvasElement>("carrom-canvas");
   private renderer = new CarromBoardRenderer(this.canvas);
   private input: BoardInputController;
@@ -223,6 +231,7 @@ class StrikerSlateApp {
     const seat = this.snapshot.active_seat;
     const token = this.seatTokens.get(seat) ?? "local-host";
     try {
+      this.audio.playStrikeClick(this.input.powerSpeed);
       const resp = await this.api.submitShot(this.roomId, {
         schema_version: 1,
         player_token: token,
@@ -235,6 +244,9 @@ class StrikerSlateApp {
       });
       await this.playFrames(resp.snapshot.last_frames);
       this.applySnapshot(resp.snapshot);
+      if (resp.snapshot.last_audit_events.some((e) => JSON.stringify(e).includes("PiecePocketed"))) {
+        this.audio.playPocketChime();
+      }
       if (this.snapshot.mode === "solo-pve" && this.snapshot.active_team === "Black") {
         setTimeout(() => void this.handleBotStep(), 300);
       }
@@ -248,14 +260,17 @@ class StrikerSlateApp {
     try {
       const diff = byId<HTMLSelectElement>("bot-diff-select").value;
       const sug = await this.api.suggestBot(this.roomId, diff);
+      this.lastBotSug = sug;
       this.input.baselineS = sug.baseline_s_cm;
       this.input.aimAngleRad = sug.aim_angle_rad;
       this.input.powerSpeed = sug.power_speed_cm_s;
       this.syncSlidersFromInput(sug.baseline_s_cm, sug.aim_angle_rad, sug.power_speed_cm_s);
-      byId("bot-telemetry").textContent =
-        `Bot ${sug.family} | E[U]=${(sug.expected_utility ?? 0).toFixed(2)} | ` +
-        `P(pocket)=${((sug.pocketing_probability ?? 0) * 100).toFixed(0)}% | ` +
-        `P(foul)=${((sug.foul_probability ?? 0) * 100).toFixed(0)}%`;
+      renderShotTelemetrySvg(byId("bot-telemetry"), this.snapshot, this.lastBotSug);
+      if (this.roomId) {
+        void fetchRoomAnalysis(this.roomId).catch(() => undefined);
+        void placeNextAvailablePiece;
+        void this.editorState;
+      }
       this.draw();
     } catch (err) {
       this.setLiveStatus(`Bot suggestion failed: ${String(err)}`);
