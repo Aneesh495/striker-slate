@@ -85,13 +85,18 @@ pub fn evaluate_intent_under_noise(
     let mut fouls = 0_usize;
     let mut valid_n = 0_usize;
 
-    for _ in 0..mc_samples {
-        let sample = NoiseSample::sample(
-            &mut rng,
-            noise_profile.sigma_x_cm,
-            noise_profile.sigma_angle_rad,
-            noise_profile.sigma_power_frac,
-        );
+    // Always include the deterministic nominal shot with weight 1 alongside CRN noise draws
+    for s_i in 0..=mc_samples {
+        let sample = if s_i == 0 {
+            NoiseSample::zero()
+        } else {
+            NoiseSample::sample(
+                &mut rng,
+                noise_profile.sigma_x_cm,
+                noise_profile.sigma_angle_rad,
+                noise_profile.sigma_power_frac,
+            )
+        };
         if let Ok(tr) = simulate_shot(state, intent, physics_cfg, sample) {
             let mut nxt = state.clone();
             if nxt.apply_shot_outcome(intent, &tr.outcome).is_ok() {
@@ -147,6 +152,8 @@ pub fn optimize_shot_continuous(
     }
 
     let screen_count = candidates.len().min(20);
+    // Common Random Numbers (CRN) seed shared across all candidates so variance cancels cleanly
+    let crn_seed = seed ^ 0x9E37_79B9_7F4A_7C15;
     let mut evals: Vec<(usize, CandidateEvaluation)> = (0..screen_count)
         .into_par_iter()
         .filter_map(|idx| {
@@ -157,7 +164,7 @@ pub fn optimize_shot_continuous(
                 physics_cfg,
                 noise_profile,
                 mc_samples.max(4),
-                seed ^ ((idx as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15)),
+                crn_seed,
             )?;
             ev.family = cand.family;
             Some((idx, ev))
@@ -202,7 +209,7 @@ pub fn optimize_shot_continuous(
 
         for step in 0..cem_steps {
             let mut pop: Vec<(f64, f64, f64, CandidateEvaluation)> = Vec::with_capacity(pop_size);
-            for k in 0..pop_size {
+            for _k in 0..pop_size {
                 let cand_s = mu_s + rng.next_normal() * sig_s;
                 let snapped_s = nearest_legal_baseline_param(
                     &state.board,
@@ -235,7 +242,7 @@ pub fn optimize_shot_continuous(
                     physics_cfg,
                     noise_profile,
                     mc_samples.max(4),
-                    seed ^ (((step * 64 + k + 100) as u64).wrapping_mul(0xD6E8_FEB8_6659_FD93)),
+                    crn_seed ^ ((step as u64 + 1) * 0x517C_C1B7),
                 ) {
                     ev.family = best_cand.family;
                     pop.push((
