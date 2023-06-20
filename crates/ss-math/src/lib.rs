@@ -2,9 +2,12 @@
 //! reproducible PRNGs, canonical SHA-256 digests, and statistical bounds.
 
 pub mod error;
+pub mod fft_spectral;
 pub mod fixed;
 pub mod hash;
+pub mod homography;
 pub mod interval;
+pub mod kalman;
 pub mod lin_alg;
 pub mod poly;
 pub mod prng;
@@ -14,9 +17,12 @@ pub mod stats;
 pub mod vec2;
 
 pub use error::MathError;
+pub use fft_spectral::{fft_radix2, power_spectrum_db};
 pub use fixed::Fixed;
 pub use hash::{sha256_bytes, sha256_hex, DigestBuilder};
+pub use homography::{estimate_homography_dlt, Homography3x3, LensDistortion};
 pub use interval::{classify_interval_disk_separation, GrazingInclusion, IntervalFx};
+pub use kalman::DiskStateEkf;
 pub use lin_alg::{solve_linear_system, solve_weighted_least_squares, DenseMat};
 pub use poly::{solve_quadratic_smallest_nonneg, solve_toi_disks, solve_toi_disks_accelerated, ToiRoot};
 pub use prng::{ChaCha8Rng, NoiseSample, SplitMix64};
