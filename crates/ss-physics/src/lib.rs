@@ -2,6 +2,7 @@
 //! for Striker Slate with deterministic Q28.35 arithmetic, simultaneous contact
 //! cluster resolution, Coulomb surface friction, pocket capture, and trace logging.
 
+pub mod anisotropic_surface;
 pub mod broadphase;
 pub mod contact_graph;
 pub mod engine;
@@ -16,6 +17,8 @@ pub mod surface;
 pub mod swept_ccd;
 pub mod toi;
 pub mod trace_export;
+
+pub use anisotropic_surface::PowderDistributionMap;
 
 pub use broadphase::{BroadphaseScheduler, ScheduledToi};
 pub use contact_graph::{ContactEdge, ContactWaveGraph};
