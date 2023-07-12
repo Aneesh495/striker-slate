@@ -4,6 +4,7 @@
 
 pub mod ablation;
 pub mod attention;
+pub mod cross_attn_net;
 pub mod curriculum;
 pub mod dataset_export;
 pub mod diagnostics;
@@ -17,6 +18,7 @@ pub mod td_lambda;
 
 pub use ablation::{run_curriculum_ablation, AblationEntry, AblationSuiteReport};
 pub use attention::{AttnCache, AttnGrads, SelfAttentionBlock};
+pub use cross_attn_net::{AttnNetCache, AttnPolicyValueNet};
 pub use curriculum::{train_single_seed, CurriculumConfig, EpochMetric, SeedTrainingResult};
 pub use dataset_export::{export_split_manifest_jsonl, FeatureScaler};
 pub use diagnostics::{compute_model_diagnostics, CalibrationBin, ModelDiagnosticsReport};
