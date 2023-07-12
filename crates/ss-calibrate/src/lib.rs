@@ -1,11 +1,14 @@
 //! Calibration pipeline separating deterministic synthetic geometry benchmarks
 //! from consented high-frame-rate physical Carrom trials.
 
+pub mod homography_cal;
 pub mod pipeline;
 pub mod pocket_cal;
 pub mod profile_fit;
 pub mod synth_video_gen;
 pub mod video_track;
+
+pub use homography_cal::{calibrate_camera_from_markers, CameraCalibrationResult};
 
 pub use pipeline::{
     calibrate_from_synthetic, load_physical_trials_csv, run_calibration_report,
