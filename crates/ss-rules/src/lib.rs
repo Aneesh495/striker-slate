@@ -3,6 +3,7 @@
 
 pub mod board;
 pub mod coach_rules;
+pub mod doubles_strategy;
 pub mod error;
 pub mod events;
 pub mod fsm;
@@ -13,6 +14,7 @@ pub mod placement;
 pub mod puzzle_verifier;
 pub mod puzzles;
 pub mod puzzles_pack;
+pub mod record_diff;
 pub mod replay;
 pub mod rules_audit;
 pub mod spec;
@@ -20,6 +22,7 @@ pub mod tournament_rules;
 
 pub use board::{standard_icf_rack, BoardState, PieceColor, PieceId, PieceState, Seat, Team};
 pub use coach_rules::{analyze_rule_advisories, CoachAdvisory, CoachWarningKind};
+pub use doubles_strategy::{audit_doubles_turn_sequence, DoublesSeatAttribution};
 pub use error::RulesError;
 pub use events::{
     ContactSummary, PhysicsShotOutcome, PocketedPieceEvent, ShotIntent, StrikerPocketEvent,
@@ -37,6 +40,7 @@ pub use placement::{
 pub use puzzle_verifier::{profile_puzzle_geometry, PuzzleDifficultyEstimate};
 pub use puzzles::{builtin_puzzles, evaluate_puzzle_outcome, PuzzleObjective, PuzzleSpec};
 pub use puzzles_pack::{extended_puzzle_pack, generate_procedural_puzzle, PuzzlePackStats};
+pub use record_diff::{diff_replays, ReplayDiffReport};
 pub use replay::{BoardSnapshotV1, MatchReplayV1, ReplayTurnV1};
 pub use rules_audit::audit_match_invariants;
 pub use spec::{BoardSpec, GameMode, RulesProfile, RulesProfileKind, RULES_SCHEMA_VERSION};
