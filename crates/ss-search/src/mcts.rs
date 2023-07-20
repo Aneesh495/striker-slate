@@ -17,7 +17,7 @@ pub struct MctsSearchStats {
 
 struct MctsNode {
     state: MatchState,
-    perspective: Team,
+    _perspective: Team,
     visits: usize,
     value_sum: f64,
     prior: f64,
@@ -27,10 +27,10 @@ struct MctsNode {
 }
 
 impl MctsNode {
-    fn new(state: MatchState, perspective: Team, prior: f64, intent: Option<ShotIntent>) -> Self {
+    fn new(state: MatchState, _perspective: Team, prior: f64, intent: Option<ShotIntent>) -> Self {
         Self {
             state,
-            perspective,
+            _perspective,
             visits: 0,
             value_sum: 0.0,
             prior,
