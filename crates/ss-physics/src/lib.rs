@@ -5,6 +5,7 @@
 pub mod anisotropic_surface;
 pub mod broadphase;
 pub mod contact_graph;
+pub mod cushion_model;
 pub mod engine;
 pub mod error;
 pub mod friction;
@@ -23,6 +24,7 @@ pub mod trajectory_solver;
 pub use anisotropic_surface::PowderDistributionMap;
 pub use broadphase::{BroadphaseScheduler, ScheduledToi};
 pub use contact_graph::{ContactEdge, ContactWaveGraph};
+pub use cushion_model::CushionComplianceModel;
 pub use engine::{
     build_initial_bodies, simulate_bodies_raw, simulate_shot, simulate_shot_on_board,
     EnergyLedger, PhysicsBody, PhysicsConfig, ShotTrace, ShotTraceFrame, SimStats,

@@ -6,20 +6,24 @@ pub mod ablation;
 pub mod attention;
 pub mod cross_attn_net;
 pub mod curriculum;
+pub mod curriculum_scheduler;
 pub mod dataset_export;
 pub mod diagnostics;
 pub mod eval;
 pub mod features;
 pub mod network;
 pub mod optim;
+pub mod ppo_trainer;
 pub mod replay_buffer;
 pub mod splits;
 pub mod td_lambda;
+pub mod value_ensemble;
 
 pub use ablation::{run_curriculum_ablation, AblationEntry, AblationSuiteReport};
 pub use attention::{AttnCache, AttnGrads, SelfAttentionBlock};
 pub use cross_attn_net::{AttnNetCache, AttnPolicyValueNet};
 pub use curriculum::{train_single_seed, CurriculumConfig, EpochMetric, SeedTrainingResult};
+pub use curriculum_scheduler::AdaptiveCurriculumScheduler;
 pub use dataset_export::{export_split_manifest_jsonl, FeatureScaler};
 pub use diagnostics::{compute_model_diagnostics, CalibrationBin, ModelDiagnosticsReport};
 pub use eval::{
@@ -32,6 +36,8 @@ pub use features::{
 };
 pub use network::{ForwardCache, ModelWeightsV1, PolicyValueNet};
 pub use optim::AdamW;
+pub use ppo_trainer::{train_ppo_iteration, PpoConfig, PpoIterMetrics};
 pub use replay_buffer::{BufferStats, PrioritizedReplayBuffer, SelfPlayExperience};
 pub use splits::{build_frozen_splits, FrozenLayout, SplitRegistryV1};
 pub use td_lambda::{compute_gae_advantages, run_self_play_episode, SelfPlayEpisodeSummary, SelfPlayStep};
+pub use value_ensemble::{EnsemblePrediction, ValuePolicyEnsemble};

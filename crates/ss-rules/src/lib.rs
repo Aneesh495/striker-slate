@@ -2,6 +2,7 @@
 //! legal striker placement validation, turn/queen/due/scoring FSM, puzzles, and replay contracts.
 
 pub mod board;
+pub mod board_presets;
 pub mod coach_rules;
 pub mod doubles_strategy;
 pub mod error;
@@ -21,6 +22,7 @@ pub mod spec;
 pub mod tournament_rules;
 
 pub use board::{standard_icf_rack, BoardState, PieceColor, PieceId, PieceState, Seat, Team};
+pub use board_presets::{tournament_board_presets, NamedBoardPreset};
 pub use coach_rules::{analyze_rule_advisories, CoachAdvisory, CoachWarningKind};
 pub use doubles_strategy::{audit_doubles_turn_sequence, DoublesSeatAttribution};
 pub use error::RulesError;
