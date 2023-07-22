@@ -6,6 +6,8 @@ pub mod pipeline;
 pub mod pocket_cal;
 pub mod profile_fit;
 pub mod synth_video_gen;
+pub mod trial_ingest;
+pub mod uncertainty_prop;
 pub mod video_track;
 
 pub use homography_cal::{calibrate_camera_from_markers, CameraCalibrationResult};
@@ -18,4 +20,12 @@ pub use pipeline::{
 pub use pocket_cal::{sweep_pocket_capture_envelope, PocketEnvelopeReport, PocketEnvelopeSample};
 pub use profile_fit::{build_calibrated_surface_profile, CalibratedProfileSummary};
 pub use synth_video_gen::synthesize_high_fps_slide_track;
+pub use trial_ingest::{
+    ingest_physical_pixel_track, load_pixel_observations_csv, IngestedPhysicalTrial,
+    PhysicalTrialManifest, PixelTrackObservation,
+};
+pub use uncertainty_prop::{
+    bootstrap_calibration_uncertainty, compare_origin_distributions, CalibrationUncertaintyReport,
+    DistributionDivergence, ParameterInterval,
+};
 pub use video_track::{fit_deceleration_from_video_track, DecelerationCurveFit, VideoTrackFrame};

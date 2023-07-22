@@ -2,6 +2,7 @@
 //! crash-safe replay journaling, reconnect recovery, and HTTP/WebSocket transport.
 
 pub mod admin_metrics;
+pub mod http_router;
 pub mod journal;
 pub mod lobby;
 pub mod protocol;
@@ -10,8 +11,10 @@ pub mod rate_limit;
 pub mod reconcile;
 pub mod room;
 pub mod server;
+pub mod spectator;
 
 pub use admin_metrics::{export_replay_as_csn, ServerMetricsSnapshot};
+pub use http_router::{handle_extended_route, serve_safe_static, HttpResponse};
 pub use journal::{JournalEntry, MatchJournal};
 pub use lobby::{PlayerRating, RatingLedger};
 pub use protocol::{
@@ -24,3 +27,4 @@ pub use rate_limit::TokenBucketLimiter;
 pub use reconcile::{simulate_jitter_reconciliation, JitterRecoveryReport};
 pub use room::{AuthoritativeRoom, RoomManager};
 pub use server::{serve_blocking, ServerConfig};
+pub use spectator::{SpectatorHub, SpectatorRoomFeed, SpectatorTelemetryPoint};

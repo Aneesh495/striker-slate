@@ -2,8 +2,10 @@
 //! 30,000+ scenarios including simultaneous contacts and rapid repeated bounces.
 
 pub mod analytic;
+pub mod cluster_bench;
 pub mod compare;
 pub mod convergence_study;
+pub mod energy_audit;
 pub mod exact_two_body;
 pub mod multi_step_rk4;
 pub mod plot_data;
@@ -12,11 +14,19 @@ pub mod scenarios;
 pub mod sensitivity;
 
 pub use analytic::{simulate_oracle_analytic, OracleBody, OracleResult};
+pub use cluster_bench::{
+    run_cluster_cascade_benchmarks, ClusterBenchmarkResult, ClusterBenchmarkSuite,
+    ClusterTopologyKind,
+};
 pub use compare::{
     run_oracle_comparison, write_oracle_csv, GeometricFailureKind, OracleComparisonReport,
     RegimeSummary, ScenarioDelta,
 };
 pub use convergence_study::{run_dt_convergence_study, ConvergenceStudyReport, DtConvergencePoint};
+pub use energy_audit::{
+    audit_scenarios, run_thermodynamic_energy_audit, EnergyAuditRecord, EnergyAuditSuiteReport,
+    PassivityVerdict,
+};
 pub use exact_two_body::{verify_closed_form_two_body, ExactTwoBodyVerification};
 pub use multi_step_rk4::{simulate_soft_contact_rk4, Rk4OracleResult};
 pub use plot_data::{summarize_oracle_distributions, HistogramBin, OraclePlotSummary};

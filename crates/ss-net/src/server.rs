@@ -10,8 +10,10 @@ use base64::Engine;
 use serde_json::json;
 use ss_rules::{builtin_puzzles, BoardSpec};
 
+use crate::http_router::handle_extended_route;
 use crate::protocol::{BotSuggestReq, CreateRoomReq, NetError, SubmitShotReq};
 use crate::room::RoomManager;
+use crate::spectator::SpectatorHub;
 
 #[derive(Debug, Clone)]
 pub struct ServerConfig {
@@ -30,6 +32,7 @@ pub fn serve_blocking(cfg: ServerConfig) -> std::io::Result<()> {
     let mgr = RoomManager::new(cfg.journal_dir.as_deref())
         .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
     let ws_clients: WsClients = Arc::new(Mutex::new(HashMap::new()));
+    let spectators = SpectatorHub::new();
 
     println!("Striker Slate server listening on http://{addr}");
 
@@ -39,8 +42,9 @@ pub fn serve_blocking(cfg: ServerConfig) -> std::io::Result<()> {
                 let mgr_c = mgr.clone();
                 let web_c = cfg.web_dir.clone();
                 let ws_c = ws_clients.clone();
+                let spec_c = spectators.clone();
                 thread::spawn(move || {
-                    let _ = handle_connection(st, mgr_c, &web_c, ws_c);
+                    let _ = handle_connection(st, mgr_c, &web_c, ws_c, spec_c);
                 });
             }
             Err(err) => {
@@ -56,6 +60,7 @@ fn handle_connection(
     mgr: RoomManager,
     web_dir: &Path,
     ws_clients: WsClients,
+    spectators: SpectatorHub,
 ) -> std::io::Result<()> {
     let mut reader = BufReader::new(stream.try_clone()?);
     let mut req_line = String::new();
@@ -131,7 +136,16 @@ fn handle_connection(
     }
 
     let path_only = target.split('?').next().unwrap_or(target);
-    let (status, ctype, payload) = route_http(method, target, path_only, &body_bytes, &mgr, web_dir, &ws_clients);
+    let (status, ctype, payload) = route_http(
+        method,
+        target,
+        path_only,
+        &body_bytes,
+        &mgr,
+        web_dir,
+        &ws_clients,
+        &spectators,
+    );
 
     let header = format!(
         "HTTP/1.1 {status}\r\nContent-Type: {ctype}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n",
@@ -161,9 +175,13 @@ fn route_http(
     mgr: &RoomManager,
     web_dir: &Path,
     ws_clients: &WsClients,
+    spectators: &SpectatorHub,
 ) -> (&'static str, &'static str, Vec<u8>) {
     if method == "OPTIONS" {
         return ("204 No Content", "text/plain", Vec::new());
+    }
+    if let Some(ext) = handle_extended_route(method, full_target, path, body, mgr, spectators, web_dir) {
+        return (ext.status, ext.content_type, ext.body);
     }
     if method == "GET" && path == "/api/health" {
         return json_ok(&json!({ "ok": true, "service": "striker-slate" }));
@@ -233,6 +251,13 @@ fn route_http(
                     return match mgr.execute_bot_step(room_id) {
                         Ok(resp) => {
                             broadcast_snapshot(ws_clients, room_id, &resp.snapshot);
+                            spectators.publish_turn(
+                                room_id,
+                                resp.snapshot.clone(),
+                                0,
+                                "Bot shot executed".to_string(),
+                                None,
+                            );
                             json_ok(&resp)
                         }
                         Err(e) => net_err_resp(e),
@@ -242,6 +267,13 @@ fn route_http(
                     return match mgr.advance_next_board(room_id) {
                         Ok(snap) => {
                             broadcast_snapshot(ws_clients, room_id, &snap);
+                            spectators.publish_turn(
+                                room_id,
+                                snap.clone(),
+                                0,
+                                "Next board started".to_string(),
+                                None,
+                            );
                             json_ok(&snap)
                         }
                         Err(e) => net_err_resp(e),
@@ -269,33 +301,6 @@ fn route_http(
                     };
                 }
                 _ => {}
-            }
-        }
-    }
-
-    // Serve static frontend files cleanly with path traversal guard
-    if method == "GET" {
-        let rel = if path == "/" { "index.html" } else { path.trim_start_matches('/') };
-        if rel.contains("..") {
-            return ("403 Forbidden", "text/plain", b"Forbidden".to_vec());
-        }
-        let disk_path = web_dir.join(rel);
-        if disk_path.is_file() {
-            if let Ok(bytes) = std::fs::read(&disk_path) {
-                let ctype = if rel.ends_with(".html") {
-                    "text/html; charset=utf-8"
-                } else if rel.ends_with(".js") {
-                    "application/javascript; charset=utf-8"
-                } else if rel.ends_with(".css") {
-                    "text/css; charset=utf-8"
-                } else if rel.ends_with(".svg") {
-                    "image/svg+xml"
-                } else if rel.ends_with(".json") {
-                    "application/json"
-                } else {
-                    "application/octet-stream"
-                };
-                return ("200 OK", ctype, bytes);
             }
         }
     }

@@ -586,6 +586,17 @@ impl RoomManager {
         let csn = crate::admin_metrics::export_replay_as_csn(room_id, &replay);
         Ok(crate::protocol_v2::compute_room_patterns(&room.state, room_id, csn))
     }
+
+    pub fn export_state_clone(&self, room_id: &str) -> Result<MatchState, NetError> {
+        let store = self.inner.lock().unwrap();
+        let room = store
+            .rooms
+            .get(room_id)
+            .ok_or_else(|| NetError::RoomNotFound {
+                room_id: room_id.to_string(),
+            })?;
+        Ok(room.state.clone())
+    }
 }
 
 #[cfg(test)]
