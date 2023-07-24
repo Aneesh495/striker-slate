@@ -4,12 +4,14 @@
 pub mod error;
 pub mod fft_spectral;
 pub mod fixed;
+pub mod geometry2d;
 pub mod hash;
 pub mod homography;
 pub mod interval;
 pub mod kalman;
 pub mod lin_alg;
 pub mod poly;
+pub mod polynomial_roots;
 pub mod prng;
 pub mod spatial_hash;
 pub mod spline;
@@ -19,12 +21,19 @@ pub mod vec2;
 pub use error::MathError;
 pub use fft_spectral::{fft_radix2, power_spectrum_db};
 pub use fixed::Fixed;
+pub use geometry2d::{
+    capsule_overlaps_disk, convex_hull_2d, evaluate_corridor_clearance, point_to_segment_distance,
+    segment_intersection, SightlineClearance,
+};
 pub use hash::{sha256_bytes, sha256_hex, DigestBuilder};
 pub use homography::{estimate_homography_dlt, Homography3x3, LensDistortion};
 pub use interval::{classify_interval_disk_separation, GrazingInclusion, IntervalFx};
 pub use kalman::DiskStateEkf;
 pub use lin_alg::{solve_linear_system, solve_weighted_least_squares, DenseMat};
 pub use poly::{solve_quadratic_smallest_nonneg, solve_toi_disks, solve_toi_disks_accelerated, ToiRoot};
+pub use polynomial_roots::{
+    eval_poly_horner, solve_cubic_real, solve_quadratic_real, solve_quartic_real, PolyRoots,
+};
 pub use prng::{ChaCha8Rng, NoiseSample, SplitMix64};
 pub use spatial_hash::{Bvh2D, SpatialItem, UniformGrid2D};
 pub use spline::{HermiteTrajectory, TrajectorySample};

@@ -1,4 +1,5 @@
 mod commands;
+mod commands_extended;
 
 use std::env;
 use std::fs;
@@ -62,6 +63,11 @@ fn print_usage() {
          \tablation                   Run controlled ML curriculum ablation suite\n\
          \tfuzz                       Run adversarial input fuzzing & network stress checks\n\
          \treplay-inspect             Verify a MatchReplayV1 JSON file and emit CSN + analytics\n\
+         \tcoach                      Evaluate candidate tradeoffs for a tournament board preset\n\
+         \texport-csn                 Export a MatchReplayV1 JSON file to CSN text\n\
+         \tmatch-sim                  Run full singles or doubles match simulation with analytics\n\
+         \tcluster-uq                 Run cluster cascade, thermodynamic energy audit, and bootstrap UQ\n\
+         \tbundle-audit               Build Merkle evidence index and markdown gate scorecard\n\
          \tserve                      Launch authoritative HTTP/WebSocket tabletop server\n"
     );
 }
@@ -253,6 +259,31 @@ fn main() -> ExitCode {
         "replay-inspect" => {
             let p = PathBuf::from(flag_value(&args, "--file").unwrap_or("evidence/acceptance_bundle/g01_replays.json"));
             commands::inspect_replay_cli(&p)
+        }
+        "coach" => {
+            let preset = flag_value(&args, "--preset").unwrap_or("icf-break-opener");
+            commands_extended::run_coach_preset_cli(&spec, preset)
+        }
+        "export-csn" => {
+            let replay = PathBuf::from(flag_value(&args, "--file").unwrap_or("evidence/match_replay.json"));
+            let out_csn = PathBuf::from(flag_value(&args, "--out").unwrap_or("evidence/match.csn"));
+            commands_extended::export_replay_to_csn_cli(&replay, &out_csn)
+        }
+        "match-sim" => {
+            let doubles = args.iter().any(|a| a == "--doubles");
+            let plies: usize = flag_value(&args, "--plies").and_then(|s| s.parse().ok()).unwrap_or(24);
+            let out = flag_value(&args, "--out").map(PathBuf::from);
+            commands_extended::simulate_full_match_cli(&spec, doubles, plies, 20261222, out.as_deref())
+        }
+        "cluster-uq" => {
+            let scenarios: usize = flag_value(&args, "--scenarios").and_then(|s| s.parse().ok()).unwrap_or(160);
+            let out_dir = PathBuf::from(flag_value(&args, "--out-dir").unwrap_or("evidence/diagnostics"));
+            commands_extended::run_cluster_energy_uq_cli(&spec, scenarios, &out_dir)
+        }
+        "bundle-audit" => {
+            let bundle = PathBuf::from(flag_value(&args, "--bundle").unwrap_or("evidence/acceptance_bundle"));
+            let out_md = PathBuf::from(flag_value(&args, "--out").unwrap_or("evidence/acceptance_scorecard.md"));
+            commands_extended::run_bundle_audit_cli(&bundle, &out_md)
         }
         "serve" => {
             let host = flag_value(&args, "--host").unwrap_or("127.0.0.1").to_string();
