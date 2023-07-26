@@ -11,6 +11,8 @@ pub mod dataset_export;
 pub mod diagnostics;
 pub mod eval;
 pub mod features;
+pub mod layer_norm;
+pub mod model_registry;
 pub mod network;
 pub mod optim;
 pub mod ppo_trainer;
@@ -34,6 +36,8 @@ pub use features::{
     extract_candidate_features, extract_state_features, CAND_FEAT_DIM, COIN_FEAT_DIM,
     GLOBAL_FEAT_DIM,
 };
+pub use layer_norm::{LayerNorm, LayerNormCache};
+pub use model_registry::{ModelArtifactBundle, ModelCheckpointMetadata, MODEL_REGISTRY_SCHEMA};
 pub use network::{ForwardCache, ModelWeightsV1, PolicyValueNet};
 pub use optim::AdamW;
 pub use ppo_trainer::{train_ppo_iteration, PpoConfig, PpoIterMetrics};
