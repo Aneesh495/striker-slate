@@ -346,3 +346,127 @@ body {
 .audit-list li {
   margin-bottom: 5px;
 }
+
+.seat-rotation-box {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.seat-mode-tag {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.seat-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.seat-chip {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--muted);
+}
+
+.seat-active {
+  border-color: var(--accent-strong);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.seat-next {
+  border-style: dashed;
+  color: var(--text);
+}
+
+.preset-select {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.78rem;
+}
+
+.coach-box {
+  margin-top: 8px;
+  font-size: 0.78rem;
+}
+
+.coach-meta {
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.coach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.coach-row {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.coach-row-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+}
+
+.coach-row-specs {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.prob-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.prob-fill-pot {
+  height: 100%;
+  background: #5ce098;
+}
+
+.chart-box {
+  margin-top: 8px;
+}
+
+.sparkline-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-alt);
+  padding: 6px 8px;
+}
+
+.sparkline-hdr {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.sparkline-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.muted-note {
+  color: var(--muted);
+  font-size: 0.75rem;
+}

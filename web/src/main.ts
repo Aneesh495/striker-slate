@@ -1,10 +1,14 @@
 import { StrikerApiClient } from "./api.js";
 import { CarromAudioEngine } from "./audio_haptics.js";
 import { AimOverlayState, CarromBoardRenderer } from "./board.js";
+import { CoachPanelController } from "./coach_panel.js";
 import { fetchRoomAnalysis } from "./csn_drawer.js";
 import { createEmptyEditorState, placeNextAvailablePiece } from "./editor.js";
 import { BoardInputController } from "./input.js";
+import { ProceduralCarromSynth } from "./sound_synth.js";
+import { renderKinematicsSparklineSvg, renderWinProbTimelineSvg } from "./telemetry_charts.js";
 import { renderShotTelemetrySvg } from "./telemetry_panel.js";
+import { TournamentDoublesPanel } from "./tournament_view.js";
 import {
   BotDifficulty,
   BotSuggestResp,
@@ -24,8 +28,12 @@ function byId<T extends HTMLElement>(id: string): T {
 class StrikerSlateApp {
   private api = new StrikerApiClient();
   private audio = new CarromAudioEngine();
+  private synth = new ProceduralCarromSynth();
   private editorState = createEmptyEditorState();
   private lastBotSug: BotSuggestResp | null = null;
+  private coachPanel: CoachPanelController;
+  private tournamentPanel: TournamentDoublesPanel;
+  private winProbHistory: number[] = [0.5];
   private canvas = byId<HTMLCanvasElement>("carrom-canvas");
   private renderer = new CarromBoardRenderer(this.canvas);
   private input: BoardInputController;
@@ -49,7 +57,22 @@ class StrikerSlateApp {
         void this.handleStrike();
       },
     });
+    this.coachPanel = new CoachPanelController(
+      byId("coach-candidates-box"),
+      (sCm, angleRad, speedCmS) => {
+        this.input.baselineS = sCm;
+        this.input.aimAngleRad = angleRad;
+        this.input.powerSpeed = speedCmS;
+        this.syncSlidersFromInput(sCm, angleRad, speedCmS);
+        this.draw();
+      }
+    );
+    this.tournamentPanel = new TournamentDoublesPanel(
+      byId("seat-rotation-box"),
+      document.getElementById("preset-select") as HTMLSelectElement | null
+    );
     this.bindUi();
+    void this.tournamentPanel.loadPresets();
     void this.initPuzzlesAndStart();
   }
 
@@ -112,6 +135,14 @@ class StrikerSlateApp {
     byId<HTMLInputElement>("aid-toggle").addEventListener("change", (e) => {
       this.showAids = (e.target as HTMLInputElement).checked;
       this.draw();
+    });
+    byId<HTMLInputElement>("sound-toggle").addEventListener("change", (e) => {
+      this.synth.muted = !(e.target as HTMLInputElement).checked;
+    });
+    byId("coach-refresh-btn").addEventListener("click", () => {
+      if (this.roomId) {
+        void this.coachPanel.refreshRoomCoach(this.roomId);
+      }
     });
 
     byId("shoot-btn").addEventListener("click", () => void this.handleStrike());
@@ -232,6 +263,7 @@ class StrikerSlateApp {
     const token = this.seatTokens.get(seat) ?? "local-host";
     try {
       this.audio.playStrikeClick(this.input.powerSpeed);
+      this.synth.playStrike(this.input.powerSpeed);
       const resp = await this.api.submitShot(this.roomId, {
         schema_version: 1,
         player_token: token,
@@ -244,8 +276,14 @@ class StrikerSlateApp {
       });
       await this.playFrames(resp.snapshot.last_frames);
       this.applySnapshot(resp.snapshot);
-      if (resp.snapshot.last_audit_events.some((e) => JSON.stringify(e).includes("PiecePocketed"))) {
+      const evStr = JSON.stringify(resp.snapshot.last_audit_events);
+      if (evStr.includes("PiecePocketed")) {
         this.audio.playPocketChime();
+        this.synth.playPocketDrop();
+      } else if (evStr.includes("StrikerFaultDue")) {
+        this.synth.playFoulChime();
+      } else {
+        this.synth.playCoinClack(0.5);
       }
       if (this.snapshot.mode === "solo-pve" && this.snapshot.active_team === "Black") {
         setTimeout(() => void this.handleBotStep(), 300);
@@ -396,6 +434,17 @@ class StrikerSlateApp {
       li.textContent = JSON.stringify(ev);
       list.appendChild(li);
     }
+
+    const diff = (bLeft - wLeft) * 0.45 + (snap.scores[0] - snap.scores[1]) * 0.2;
+    const estProb = 1 / (1 + Math.exp(-diff));
+    if (snap.ply_count === 0) {
+      this.winProbHistory = [0.5];
+    } else if (this.winProbHistory.length <= snap.ply_count) {
+      this.winProbHistory.push(estProb);
+    }
+    this.tournamentPanel.renderSeatRotation(snap);
+    byId("kinematics-chart-box").innerHTML = renderKinematicsSparklineSvg(snap.last_frames);
+    byId("winprob-chart-box").innerHTML = renderWinProbTimelineSvg(this.winProbHistory);
 
     this.draw();
   }

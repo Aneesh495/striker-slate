@@ -95,6 +95,10 @@
           <input type="checkbox" id="aid-toggle" checked />
           <span>Show Aim &amp; Ghost Overlays</span>
         </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="sound-toggle" checked />
+          <span>Enable Tabletop Acoustics</span>
+        </label>
         <div class="btn-row">
           <button id="shoot-btn" class="btn btn-accent">Strike Shot</button>
           <button id="suggest-btn" class="btn">Bot Hint</button>
@@ -146,6 +150,18 @@
           <div>Queen: <span id="queen-status" class="mono">On Board</span></div>
           <div>State Hash: <span id="state-hash" class="mono hash-short">-</span></div>
         </div>
+        <div id="seat-rotation-box" class="seat-rotation-box"></div>
+      </section>
+
+      <section class="card">
+        <h2>Tactical Coach &amp; Kinematics</h2>
+        <div class="btn-row">
+          <button id="coach-refresh-btn" class="btn btn-sm">Analyze Board Options</button>
+          <select id="preset-select" class="preset-select" aria-label="Tournament Presets"></select>
+        </div>
+        <div id="coach-candidates-box" class="coach-box">Click Analyze Board Options to rank shots.</div>
+        <div id="kinematics-chart-box" class="chart-box"></div>
+        <div id="winprob-chart-box" class="chart-box"></div>
       </section>
 
       <section class="card">
