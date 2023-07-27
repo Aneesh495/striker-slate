@@ -14,11 +14,13 @@ pub mod pocket_geometry_exact;
 pub mod pocket_lip;
 pub mod solver;
 pub mod spin;
+pub mod spin_calibration;
 pub mod spin_engine;
 pub mod substep_verlet;
 pub mod surface;
 pub mod surface_wear;
 pub mod swept_ccd;
+pub mod swept_corridor;
 pub mod toi;
 pub mod trace_export;
 pub mod trajectory_solver;
@@ -37,10 +39,14 @@ pub use geometry::{pocket_centers, BoardBoundaryHit, PocketCaptureCheck};
 pub use pocket_geometry_exact::{evaluate_bevel_pocket_transition, PocketLipContact};
 pub use pocket_lip::{evaluate_pocket_rim_interaction, PocketRimOutcome};
 pub use spin::{resolve_spin_coupled_impact, DiskSpinState};
+pub use spin_calibration::{sweep_cut_throw_curve, ThrowAngleSample};
 pub use spin_engine::{simulate_shot_with_spin, SpinBodySnapshot, SpinShotResult};
 pub use substep_verlet::{simulate_shot_verlet, VerletTraceSummary};
 pub use surface::{SurfaceField, SurfaceProfile, SurfaceProfileKind};
 pub use surface_wear::PowderWearGrid;
 pub use swept_ccd::{query_corner_fillet_toi, CornerFilletHit};
+pub use swept_corridor::{
+    analyze_direct_pocket_corridor, trace_swept_corridor, CorridorQueryResult,
+};
 pub use trace_export::{export_compact_trace, CompactTraceExport};
 pub use trajectory_solver::{solve_inverse_cut_shot, InverseShotSolution};

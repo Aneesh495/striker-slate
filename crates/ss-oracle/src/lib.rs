@@ -7,7 +7,9 @@ pub mod compare;
 pub mod convergence_study;
 pub mod energy_audit;
 pub mod exact_two_body;
+pub mod momentum_audit;
 pub mod multi_step_rk4;
+pub mod phase_space;
 pub mod plot_data;
 pub mod regression_suite;
 pub mod scenarios;
@@ -28,7 +30,11 @@ pub use energy_audit::{
     PassivityVerdict,
 };
 pub use exact_two_body::{verify_closed_form_two_body, ExactTwoBodyVerification};
+pub use momentum_audit::{
+    run_frictionless_momentum_audit, MomentumAuditReport, MomentumConservationCase,
+};
 pub use multi_step_rk4::{simulate_soft_contact_rk4, Rk4OracleResult};
+pub use phase_space::{map_shot_phase_stability, PhaseCell, PhaseSpaceStabilityReport};
 pub use plot_data::{summarize_oracle_distributions, HistogramBin, OraclePlotSummary};
 pub use regression_suite::{run_symmetry_invariance_checks, SymmetryCheckResult};
 pub use scenarios::{generate_scenarios, OracleScenario, ScenarioRegime};

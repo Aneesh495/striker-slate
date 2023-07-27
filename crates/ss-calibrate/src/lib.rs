@@ -6,6 +6,8 @@ pub mod pipeline;
 pub mod pocket_cal;
 pub mod profile_fit;
 pub mod synth_video_gen;
+pub mod synthetic_video_bench;
+pub mod thermal_humidity;
 pub mod trial_ingest;
 pub mod uncertainty_prop;
 pub mod video_track;
@@ -20,6 +22,12 @@ pub use pipeline::{
 pub use pocket_cal::{sweep_pocket_capture_envelope, PocketEnvelopeReport, PocketEnvelopeSample};
 pub use profile_fit::{build_calibrated_surface_profile, CalibratedProfileSummary};
 pub use synth_video_gen::synthesize_high_fps_slide_track;
+pub use synthetic_video_bench::{
+    run_synthetic_camera_recovery_benchmark, CameraBenchmarkSummary,
+};
+pub use thermal_humidity::{
+    adjust_surface_for_ambient, AmbientAdjustedSurface, AmbientBoardCondition,
+};
 pub use trial_ingest::{
     ingest_physical_pixel_track, load_pixel_observations_csv, IngestedPhysicalTrial,
     PhysicalTrialManifest, PixelTrackObservation,

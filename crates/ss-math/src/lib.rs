@@ -10,6 +10,8 @@ pub mod homography;
 pub mod interval;
 pub mod kalman;
 pub mod lin_alg;
+pub mod matrix_ops;
+pub mod optimization;
 pub mod poly;
 pub mod polynomial_roots;
 pub mod prng;
@@ -30,6 +32,8 @@ pub use homography::{estimate_homography_dlt, Homography3x3, LensDistortion};
 pub use interval::{classify_interval_disk_separation, GrazingInclusion, IntervalFx};
 pub use kalman::DiskStateEkf;
 pub use lin_alg::{solve_linear_system, solve_weighted_least_squares, DenseMat};
+pub use matrix_ops::{jacobi_symmetric_eigen, mahalanobis_sq, EigenDecomposition};
+pub use optimization::{golden_section_minimize, nelder_mead_minimize, OptimizationResult};
 pub use poly::{solve_quadratic_smallest_nonneg, solve_toi_disks, solve_toi_disks_accelerated, ToiRoot};
 pub use polynomial_roots::{
     eval_poly_horner, solve_cubic_real, solve_quadratic_real, solve_quartic_real, PolyRoots,
