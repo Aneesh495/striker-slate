@@ -5,10 +5,12 @@ pub mod board;
 pub mod board_presets;
 pub mod coach_rules;
 pub mod doubles_strategy;
+pub mod endgame_adjudicator;
 pub mod error;
 pub mod events;
 pub mod foul_ledger;
 pub mod fsm;
+pub mod handicap_profiles;
 pub mod icf_glossary;
 pub mod match_history;
 pub mod match_series;
@@ -27,6 +29,10 @@ pub use board::{standard_icf_rack, BoardState, PieceColor, PieceId, PieceState, 
 pub use board_presets::{tournament_board_presets, NamedBoardPreset};
 pub use coach_rules::{analyze_rule_advisories, CoachAdvisory, CoachWarningKind};
 pub use doubles_strategy::{audit_doubles_turn_sequence, DoublesSeatAttribution};
+pub use endgame_adjudicator::{
+    adjudicate_endgame_board, is_queen_bonus_eligible, max_remaining_board_sweep_points,
+    EndgameSettlement,
+};
 pub use error::RulesError;
 pub use events::{
     ContactSummary, PhysicsShotOutcome, PocketedPieceEvent, ShotIntent, StrikerPocketEvent,
@@ -35,6 +41,7 @@ pub use foul_ledger::{FoulLedgerEntry, InfractionKind, MatchFoulLedger};
 pub use fsm::{
     BoardEndReason, DueState, MatchPhase, MatchState, QueenState, RuleAuditEvent, TurnResolution,
 };
+pub use handicap_profiles::HandicapProfileConfig;
 pub use icf_glossary::{audit_icf_clauses, IcfLawClause};
 pub use match_history::{summarize_replay_analytics, BoardScorecard, MatchAnalyticsSummary};
 pub use match_series::{MatchSeriesDirector, SeriesBoardResult};

@@ -5,10 +5,12 @@ pub mod admin_metrics;
 pub mod http_router;
 pub mod journal;
 pub mod lobby;
+pub mod matchmaking;
 pub mod protocol;
 pub mod protocol_v2;
 pub mod rate_limit;
 pub mod reconcile;
+pub mod replay_stream;
 pub mod room;
 pub mod server;
 pub mod spectator;
@@ -17,6 +19,7 @@ pub use admin_metrics::{export_replay_as_csn, ServerMetricsSnapshot};
 pub use http_router::{handle_extended_route, serve_safe_static, HttpResponse};
 pub use journal::{JournalEntry, MatchJournal};
 pub use lobby::{PlayerRating, RatingLedger};
+pub use matchmaking::{MatchQueueTicket, MatchedPairing, MatchmakingQueue};
 pub use protocol::{
     BotSuggestReq, BotSuggestResp, CreateRoomReq, CreateRoomResp, NetError, PieceView,
     ReplayExportResp, RoomSnapshotView, ShotFrameView, SubmitShotReq, SubmitShotResp,
@@ -25,6 +28,10 @@ pub use protocol::{
 pub use protocol_v2::{create_custom_board_room, CustomBoardReq, RoomAnalysisResp};
 pub use rate_limit::TokenBucketLimiter;
 pub use reconcile::{simulate_jitter_reconciliation, JitterRecoveryReport};
+pub use replay_stream::{
+    compute_snapshot_delta, dequantize_frames, quantize_frames, CompactFramePacket,
+    SnapshotDeltaPacket,
+};
 pub use room::{AuthoritativeRoom, RoomManager};
 pub use server::{serve_blocking, ServerConfig};
 pub use spectator::{SpectatorHub, SpectatorRoomFeed, SpectatorTelemetryPoint};

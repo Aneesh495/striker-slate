@@ -10,6 +10,8 @@ pub mod curriculum_scheduler;
 pub mod dataset_export;
 pub mod diagnostics;
 pub mod eval;
+pub mod experience_replay_io;
+pub mod feature_importance;
 pub mod features;
 pub mod layer_norm;
 pub mod model_registry;
@@ -31,6 +33,13 @@ pub use diagnostics::{compute_model_diagnostics, CalibrationBin, ModelDiagnostic
 pub use eval::{
     choose_learned_shot, evaluate_multi_seed_campaign, AdverseMatchupRecord, MatchupStats,
     MultiSeedReport,
+};
+pub use experience_replay_io::{
+    load_verified_trajectory_shard, save_verified_trajectory_shard, ReplayDatasetShard,
+    SerializedTrajectoryRecord,
+};
+pub use feature_importance::{
+    compute_global_feature_saliency, FeatureImportanceRow, SaliencyAttributionReport,
 };
 pub use features::{
     extract_candidate_features, extract_state_features, CAND_FEAT_DIM, COIN_FEAT_DIM,

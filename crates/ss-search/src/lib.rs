@@ -4,6 +4,7 @@
 pub mod bandit_cem;
 pub mod bot;
 pub mod candidates;
+pub mod carom_chain_planner;
 pub mod carom_patterns;
 pub mod cluster_break_opt;
 pub mod defensive_planner;
@@ -11,6 +12,7 @@ pub mod endgame_tree;
 pub mod mcts;
 pub mod opening_book;
 pub mod optimizer;
+pub mod queen_cover_planner;
 pub mod rollout_policy;
 pub mod safety_map;
 pub mod shot_inspector;
@@ -26,6 +28,7 @@ pub use bot::{
 pub use candidates::{
     generate_candidates, BankPathInfo, CandidateFamily, ShotCandidate,
 };
+pub use carom_chain_planner::generate_two_coin_kiss_caroms;
 pub use carom_patterns::{
     analyze_tactical_patterns, generate_defensive_dislodge_candidates, ClusterZone, PocketHanger,
     TacticalPatternSummary,
@@ -36,6 +39,7 @@ pub use endgame_tree::EndgameTreeSolver;
 pub use mcts::{run_progressive_mcts, MctsSearchStats};
 pub use opening_book::{default_break_book, BreakBookEntry};
 pub use optimizer::{optimize_shot_continuous, CandidateEvaluation, OptimizationReport};
+pub use queen_cover_planner::{plan_queen_capture_and_cover, QueenCoverPlan};
 pub use rollout_policy::{allocate_rollouts_ucb1, UcbArmStats};
 pub use safety_map::{classify_shot_difficulty, compute_opponent_threat_map, OpponentThreatReport};
 pub use shot_inspector::{inspect_candidate_tradeoffs, GmmMode, ShotComparisonRow};
