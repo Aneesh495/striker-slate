@@ -4,7 +4,10 @@ import { AimOverlayState, CarromBoardRenderer } from "./board.js";
 import { CoachPanelController } from "./coach_panel.js";
 import { fetchRoomAnalysis } from "./csn_drawer.js";
 import { createEmptyEditorState, placeNextAvailablePiece } from "./editor.js";
+import { CustomBoardEditorController } from "./editor_panel.js";
 import { BoardInputController } from "./input.js";
+import { renderPhysicsLabHtml } from "./physics_lab_ui.js";
+import { ReplayInspectorController } from "./replay_inspector_ui.js";
 import { ProceduralCarromSynth } from "./sound_synth.js";
 import { renderKinematicsSparklineSvg, renderWinProbTimelineSvg } from "./telemetry_charts.js";
 import { renderShotTelemetrySvg } from "./telemetry_panel.js";
@@ -33,6 +36,8 @@ class StrikerSlateApp {
   private lastBotSug: BotSuggestResp | null = null;
   private coachPanel: CoachPanelController;
   private tournamentPanel: TournamentDoublesPanel;
+  private editorStudio: CustomBoardEditorController;
+  private csnInspector: ReplayInspectorController;
   private winProbHistory: number[] = [0.5];
   private canvas = byId<HTMLCanvasElement>("carrom-canvas");
   private renderer = new CarromBoardRenderer(this.canvas);
@@ -71,6 +76,19 @@ class StrikerSlateApp {
       byId("seat-rotation-box"),
       document.getElementById("preset-select") as HTMLSelectElement | null
     );
+    this.editorStudio = new CustomBoardEditorController(byId("editor-studio-box"), {
+      onCustomBoardChanged: (ed) => {
+        this.editorState = ed;
+        this.draw();
+      },
+      onStatusMessage: (msg) => this.setLiveStatus(msg),
+    });
+    this.csnInspector = new ReplayInspectorController(byId("csn-inspector-box"));
+    this.canvas.addEventListener("click", (ev) => {
+      if (!this.editorStudio.isActive()) return;
+      const [wx, wy] = this.renderer.clientToWorld(ev.clientX, ev.clientY);
+      this.editorStudio.handleCanvasClick(wx, wy, ev.shiftKey);
+    });
     this.bindUi();
     void this.tournamentPanel.loadPresets();
     void this.initPuzzlesAndStart();
@@ -142,6 +160,11 @@ class StrikerSlateApp {
     byId("coach-refresh-btn").addEventListener("click", () => {
       if (this.roomId) {
         void this.coachPanel.refreshRoomCoach(this.roomId);
+      }
+    });
+    byId("csn-refresh-btn").addEventListener("click", () => {
+      if (this.roomId) {
+        void this.csnInspector.inspectRoom(this.roomId);
       }
     });
 
@@ -462,6 +485,8 @@ class StrikerSlateApp {
     byId<HTMLInputElement>("slider-power").value = spd.toFixed(0);
     byId("val-power").textContent = `${spd.toFixed(0)} cm/s`;
     byId("zoom-label").textContent = `${Math.round(this.renderer.viewport.zoom * 100)}%`;
+    const surfId = (document.getElementById("surface-select") as HTMLSelectElement | null)?.value ?? "tournament-powdered";
+    byId("physics-lab-box").innerHTML = renderPhysicsLabHtml(surfId, spd);
   }
 
   private setLiveStatus(msg: string): void {
@@ -479,7 +504,11 @@ class StrikerSlateApp {
       showAids: this.showAids,
       isLegalPlacement: legal,
     };
-    this.renderer.render(this.snapshot, aim, this.activeReplayFrame, this.arcHistory);
+    const effectiveSnap =
+      this.snapshot && this.editorStudio.isActive()
+        ? { ...this.snapshot, pieces: this.editorStudio.state.pieces }
+        : this.snapshot;
+    this.renderer.render(effectiveSnap, aim, this.activeReplayFrame, this.arcHistory);
   }
 }
 

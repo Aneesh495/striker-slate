@@ -1,3 +1,4 @@
+mod benchmark_suite;
 mod commands;
 mod commands_extended;
 
@@ -68,6 +69,7 @@ fn print_usage() {
          \tmatch-sim                  Run full singles or doubles match simulation with analytics\n\
          \tcluster-uq                 Run cluster cascade, thermodynamic energy audit, and bootstrap UQ\n\
          \tbundle-audit               Build Merkle evidence index and markdown gate scorecard\n\
+         \tbench                      Run physics, bot search, oracle, and determinism throughput suite\n\
          \tserve                      Launch authoritative HTTP/WebSocket tabletop server\n"
     );
 }
@@ -284,6 +286,11 @@ fn main() -> ExitCode {
             let bundle = PathBuf::from(flag_value(&args, "--bundle").unwrap_or("evidence/acceptance_bundle"));
             let out_md = PathBuf::from(flag_value(&args, "--out").unwrap_or("evidence/acceptance_scorecard.md"));
             commands_extended::run_bundle_audit_cli(&bundle, &out_md)
+        }
+        "bench" => {
+            let shots: usize = flag_value(&args, "--shots").and_then(|s| s.parse().ok()).unwrap_or(60);
+            let oracle_n: usize = flag_value(&args, "--oracle").and_then(|s| s.parse().ok()).unwrap_or(40);
+            benchmark_suite::run_throughput_benchmark_cli(&spec, shots, oracle_n)
         }
         "serve" => {
             let host = flag_value(&args, "--host").unwrap_or("127.0.0.1").to_string();
