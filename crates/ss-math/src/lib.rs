@@ -15,6 +15,8 @@ pub mod optimization;
 pub mod poly;
 pub mod polynomial_roots;
 pub mod prng;
+pub mod robust_fit;
+pub mod signal_filter;
 pub mod spatial_hash;
 pub mod spline;
 pub mod stats;
@@ -39,6 +41,8 @@ pub use polynomial_roots::{
     eval_poly_horner, solve_cubic_real, solve_quadratic_real, solve_quartic_real, PolyRoots,
 };
 pub use prng::{ChaCha8Rng, NoiseSample, SplitMix64};
+pub use robust_fit::{fit_huber_irls, ransac_homography_dlt, HuberFitResult, RansacHomographyResult};
+pub use signal_filter::{smooth_savitzky_golay_5pt, zero_phase_lowpass, KinematicsSample};
 pub use spatial_hash::{Bvh2D, SpatialItem, UniformGrid2D};
 pub use spline::{HermiteTrajectory, TrajectorySample};
 pub use stats::{mean_std, quantile, wilson_interval, RunningStats, WilsonBounds};

@@ -2,12 +2,14 @@
 //! noise-aware continuous shot optimization, and exact small-position endgame resolution.
 
 pub mod bandit_cem;
+pub mod baseline_coverage;
 pub mod bot;
 pub mod candidates;
 pub mod carom_chain_planner;
 pub mod carom_patterns;
 pub mod cluster_break_opt;
 pub mod defensive_planner;
+pub mod endgame_dp;
 pub mod endgame_tree;
 pub mod mcts;
 pub mod opening_book;
@@ -22,6 +24,7 @@ pub mod two_rail_bank;
 pub mod utility;
 
 pub use bandit_cem::{optimize_multimodal_gmm_cem, GmmClusterMode, GmmOptimizationReport};
+pub use baseline_coverage::{analyze_baseline_coverage, BaselineControlReport};
 pub use bot::{
     choose_bot_shot, BotConfig, BotDecision, BotDifficulty, BotStrategy, ShotNoiseProfile,
 };
@@ -35,6 +38,7 @@ pub use carom_patterns::{
 };
 pub use cluster_break_opt::{select_optimal_break_shot, BreakCandidateEval};
 pub use defensive_planner::{select_threat_aware_safety_shot, SafetyPlanEvaluation};
+pub use endgame_dp::{solve_endgame_expectimax, EndgameDpSolution};
 pub use endgame_tree::EndgameTreeSolver;
 pub use mcts::{run_progressive_mcts, MctsSearchStats};
 pub use opening_book::{default_break_book, BreakBookEntry};

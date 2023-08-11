@@ -4,8 +4,10 @@
 
 pub mod anisotropic_surface;
 pub mod broadphase;
+pub mod collision_sensitivity;
 pub mod contact_graph;
 pub mod cushion_model;
+pub mod cushion_rail_bank;
 pub mod engine;
 pub mod error;
 pub mod friction;
@@ -27,8 +29,10 @@ pub mod trajectory_solver;
 
 pub use anisotropic_surface::PowderDistributionMap;
 pub use broadphase::{BroadphaseScheduler, ScheduledToi};
+pub use collision_sensitivity::{measure_shot_local_jacobian, CutSensitivityReport};
 pub use contact_graph::{ContactEdge, ContactWaveGraph};
 pub use cushion_model::CushionComplianceModel;
+pub use cushion_rail_bank::{solve_one_rail_striker_banks, MultiRailBankSolution};
 pub use engine::{
     build_initial_bodies, simulate_bodies_raw, simulate_shot, simulate_shot_on_board,
     EnergyLedger, PhysicsBody, PhysicsConfig, ShotTrace, ShotTraceFrame, SimStats,

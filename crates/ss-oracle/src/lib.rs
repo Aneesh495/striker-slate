@@ -5,6 +5,8 @@ pub mod analytic;
 pub mod cluster_bench;
 pub mod compare;
 pub mod convergence_study;
+pub mod divergence_analyzer;
+pub mod edge_case_suite;
 pub mod energy_audit;
 pub mod exact_two_body;
 pub mod momentum_audit;
@@ -25,6 +27,10 @@ pub use compare::{
     RegimeSummary, ScenarioDelta,
 };
 pub use convergence_study::{run_dt_convergence_study, ConvergenceStudyReport, DtConvergencePoint};
+pub use divergence_analyzer::{
+    analyze_oracle_divergences, DivergenceDiagnosticSummary, RegimeDivergenceBreakdown,
+};
+pub use edge_case_suite::{run_physics_edge_torture_suite, EdgeTortureOutcome};
 pub use energy_audit::{
     audit_scenarios, run_thermodynamic_energy_audit, EnergyAuditRecord, EnergyAuditSuiteReport,
     PassivityVerdict,
