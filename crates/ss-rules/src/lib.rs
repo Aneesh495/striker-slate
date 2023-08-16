@@ -5,6 +5,7 @@ pub mod board;
 pub mod board_presets;
 pub mod coach_puzzle_gen;
 pub mod coach_rules;
+pub mod doubles_rotation;
 pub mod doubles_strategy;
 pub mod endgame_adjudicator;
 pub mod error;
@@ -31,6 +32,7 @@ pub use board::{standard_icf_rack, BoardState, PieceColor, PieceId, PieceState, 
 pub use board_presets::{tournament_board_presets, NamedBoardPreset};
 pub use coach_puzzle_gen::generate_verified_coach_drills;
 pub use coach_rules::{analyze_rule_advisories, CoachAdvisory, CoachWarningKind};
+pub use doubles_rotation::{audit_doubles_partnership_replay, DoublesPartnershipStats};
 pub use doubles_strategy::{audit_doubles_turn_sequence, DoublesSeatAttribution};
 pub use endgame_adjudicator::{
     adjudicate_endgame_board, is_queen_bonus_eligible, max_remaining_board_sweep_points,

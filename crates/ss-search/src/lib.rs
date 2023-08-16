@@ -17,6 +17,7 @@ pub mod optimizer;
 pub mod queen_cover_planner;
 pub mod rollout_policy;
 pub mod safety_map;
+pub mod shot_clusters_gmm;
 pub mod shot_inspector;
 pub mod shot_replay_annotator;
 pub mod three_ball_combo;
@@ -46,6 +47,7 @@ pub use optimizer::{optimize_shot_continuous, CandidateEvaluation, OptimizationR
 pub use queen_cover_planner::{plan_queen_capture_and_cover, QueenCoverPlan};
 pub use rollout_policy::{allocate_rollouts_ucb1, UcbArmStats};
 pub use safety_map::{classify_shot_difficulty, compute_opponent_threat_map, OpponentThreatReport};
+pub use shot_clusters_gmm::{cluster_multimodal_shot_basins, TacticalBasinCluster};
 pub use shot_inspector::{inspect_candidate_tradeoffs, GmmMode, ShotComparisonRow};
 pub use shot_replay_annotator::{
     annotate_replay_turns, AnnotatedTurn, ReplayAnnotationReport, ShotQualityGrade,

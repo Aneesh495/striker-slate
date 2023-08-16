@@ -14,6 +14,7 @@ pub mod friction;
 pub mod geometry;
 pub mod pocket_geometry_exact;
 pub mod pocket_lip;
+pub mod rail_fillet_corner;
 pub mod solver;
 pub mod spin;
 pub mod spin_calibration;
@@ -25,6 +26,7 @@ pub mod swept_ccd;
 pub mod swept_corridor;
 pub mod toi;
 pub mod trace_export;
+pub mod trace_kinematics;
 pub mod trajectory_solver;
 
 pub use anisotropic_surface::PowderDistributionMap;
@@ -42,6 +44,7 @@ pub use error::PhysicsError;
 pub use geometry::{pocket_centers, BoardBoundaryHit, PocketCaptureCheck};
 pub use pocket_geometry_exact::{evaluate_bevel_pocket_transition, PocketLipContact};
 pub use pocket_lip::{evaluate_pocket_rim_interaction, PocketRimOutcome};
+pub use rail_fillet_corner::{detect_pocket_jaw_fillet_contact, CornerJawContact};
 pub use spin::{resolve_spin_coupled_impact, DiskSpinState};
 pub use spin_calibration::{sweep_cut_throw_curve, ThrowAngleSample};
 pub use spin_engine::{simulate_shot_with_spin, SpinBodySnapshot, SpinShotResult};
@@ -53,4 +56,5 @@ pub use swept_corridor::{
     analyze_direct_pocket_corridor, trace_swept_corridor, CorridorQueryResult,
 };
 pub use trace_export::{export_compact_trace, CompactTraceExport};
+pub use trace_kinematics::{summarize_trace_kinematics, TraceKinematicsSummary};
 pub use trajectory_solver::{solve_inverse_cut_shot, InverseShotSolution};

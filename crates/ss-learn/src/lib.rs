@@ -9,11 +9,13 @@ pub mod curriculum;
 pub mod curriculum_scheduler;
 pub mod dataset_export;
 pub mod diagnostics;
+pub mod distill_loss;
 pub mod eval;
 pub mod experience_replay_io;
 pub mod feature_importance;
 pub mod features;
 pub mod layer_norm;
+pub mod lr_schedule;
 pub mod model_registry;
 pub mod network;
 pub mod optim;
@@ -30,6 +32,9 @@ pub use curriculum::{train_single_seed, CurriculumConfig, EpochMetric, SeedTrain
 pub use curriculum_scheduler::AdaptiveCurriculumScheduler;
 pub use dataset_export::{export_split_manifest_jsonl, FeatureScaler};
 pub use diagnostics::{compute_model_diagnostics, CalibrationBin, ModelDiagnosticsReport};
+pub use distill_loss::{
+    kl_policy_loss_and_grad, train_distillation_minibatch, DistillationStepMetrics,
+};
 pub use eval::{
     choose_learned_shot, evaluate_multi_seed_campaign, AdverseMatchupRecord, MatchupStats,
     MultiSeedReport,
@@ -46,6 +51,7 @@ pub use features::{
     GLOBAL_FEAT_DIM,
 };
 pub use layer_norm::{LayerNorm, LayerNormCache};
+pub use lr_schedule::{CosineWarmupSchedule, EmaWeightShadow};
 pub use model_registry::{ModelArtifactBundle, ModelCheckpointMetadata, MODEL_REGISTRY_SCHEMA};
 pub use network::{ForwardCache, ModelWeightsV1, PolicyValueNet};
 pub use optim::AdamW;

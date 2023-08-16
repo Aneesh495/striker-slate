@@ -1,6 +1,7 @@
 mod benchmark_suite;
 mod commands;
 mod commands_extended;
+mod report_export;
 
 use std::env;
 use std::fs;
@@ -70,6 +71,7 @@ fn print_usage() {
          \tcluster-uq                 Run cluster cascade, thermodynamic energy audit, and bootstrap UQ\n\
          \tbundle-audit               Build Merkle evidence index and markdown gate scorecard\n\
          \tbench                      Run physics, bot search, oracle, and determinism throughput suite\n\
+         \texport-html                Export standalone HTML verification report for an acceptance bundle\n\
          \tserve                      Launch authoritative HTTP/WebSocket tabletop server\n"
     );
 }
@@ -291,6 +293,11 @@ fn main() -> ExitCode {
             let shots: usize = flag_value(&args, "--shots").and_then(|s| s.parse().ok()).unwrap_or(60);
             let oracle_n: usize = flag_value(&args, "--oracle").and_then(|s| s.parse().ok()).unwrap_or(40);
             benchmark_suite::run_throughput_benchmark_cli(&spec, shots, oracle_n)
+        }
+        "export-html" => {
+            let bundle = PathBuf::from(flag_value(&args, "--bundle").unwrap_or("evidence/acceptance_bundle"));
+            let out_html = PathBuf::from(flag_value(&args, "--out").unwrap_or("evidence/acceptance_report.html"));
+            report_export::export_acceptance_html_report(&bundle, &out_html)
         }
         "serve" => {
             let host = flag_value(&args, "--host").unwrap_or("127.0.0.1").to_string();
