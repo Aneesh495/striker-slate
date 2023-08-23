@@ -1,9 +1,11 @@
 //! Calibration pipeline separating deterministic synthetic geometry benchmarks
 //! from consented high-frame-rate physical Carrom trials.
 
+pub mod clip_quality_gate;
 pub mod homography_cal;
 pub mod pipeline;
 pub mod pocket_cal;
+pub mod pocket_geometry_fit;
 pub mod profile_fit;
 pub mod surface_comparison;
 pub mod synth_video_gen;
@@ -14,6 +16,7 @@ pub mod uncertainty_prop;
 pub mod video_pipeline_e2e;
 pub mod video_track;
 
+pub use clip_quality_gate::{validate_physical_clip_quality, ClipQualityReport};
 pub use homography_cal::{calibrate_camera_from_markers, CameraCalibrationResult};
 
 pub use pipeline::{
@@ -22,6 +25,9 @@ pub use pipeline::{
     MeasurementOrigin,
 };
 pub use pocket_cal::{sweep_pocket_capture_envelope, PocketEnvelopeReport, PocketEnvelopeSample};
+pub use pocket_geometry_fit::{
+    fit_effective_pocket_capture_radius, PocketCaptureModelFit, PocketEntryTrial,
+};
 pub use profile_fit::{build_calibrated_surface_profile, CalibratedProfileSummary};
 pub use surface_comparison::{compare_standard_surface_profiles, SurfaceBenchmarkRow};
 pub use synth_video_gen::synthesize_high_fps_slide_track;

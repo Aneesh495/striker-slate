@@ -14,11 +14,13 @@ pub mod eval;
 pub mod experience_replay_io;
 pub mod feature_importance;
 pub mod features;
+pub mod gradient_check;
 pub mod layer_norm;
 pub mod lr_schedule;
 pub mod model_registry;
 pub mod network;
 pub mod optim;
+pub mod policy_entropy_audit;
 pub mod ppo_trainer;
 pub mod replay_buffer;
 pub mod splits;
@@ -50,11 +52,13 @@ pub use features::{
     extract_candidate_features, extract_state_features, CAND_FEAT_DIM, COIN_FEAT_DIM,
     GLOBAL_FEAT_DIM,
 };
+pub use gradient_check::{verify_net_gradients_finite_diff, GradientCheckResult};
 pub use layer_norm::{LayerNorm, LayerNormCache};
 pub use lr_schedule::{CosineWarmupSchedule, EmaWeightShadow};
 pub use model_registry::{ModelArtifactBundle, ModelCheckpointMetadata, MODEL_REGISTRY_SCHEMA};
 pub use network::{ForwardCache, ModelWeightsV1, PolicyValueNet};
 pub use optim::AdamW;
+pub use policy_entropy_audit::{audit_policy_entropy_and_sharpness, PolicySharpnessReport};
 pub use ppo_trainer::{train_ppo_iteration, PpoConfig, PpoIterMetrics};
 pub use replay_buffer::{BufferStats, PrioritizedReplayBuffer, SelfPlayExperience};
 pub use splits::{build_frozen_splits, FrozenLayout, SplitRegistryV1};

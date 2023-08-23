@@ -518,3 +518,42 @@ body {
   font-size: 0.72rem;
   resize: vertical;
 }
+
+.audit-item {
+  list-style: none;
+  margin-left: -14px;
+  margin-bottom: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.audit-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.audit-chip.audit-ok {
+  background: rgba(92, 224, 152, 0.16);
+  color: #5ce098;
+}
+
+.audit-chip.audit-warn {
+  background: rgba(255, 107, 107, 0.18);
+  color: #ff8e8e;
+}
+
+.audit-chip.audit-queen {
+  background: rgba(224, 159, 62, 0.22);
+  color: #f4be6a;
+}
+
+.audit-detail {
+  font-size: 0.76rem;
+  color: var(--muted);
+}

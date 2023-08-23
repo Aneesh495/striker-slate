@@ -21,6 +21,7 @@ pub mod shot_clusters_gmm;
 pub mod shot_inspector;
 pub mod shot_replay_annotator;
 pub mod three_ball_combo;
+pub mod threat_horizon;
 pub mod two_rail_bank;
 pub mod utility;
 
@@ -53,5 +54,6 @@ pub use shot_replay_annotator::{
     annotate_replay_turns, AnnotatedTurn, ReplayAnnotationReport, ShotQualityGrade,
 };
 pub use three_ball_combo::generate_three_ball_combo_candidates;
+pub use threat_horizon::{evaluate_opponent_threat_horizon, OpponentRunoutRisk};
 pub use two_rail_bank::generate_two_rail_bank_candidates;
 pub use utility::{evaluate_board_utility, exact_endgame_value};

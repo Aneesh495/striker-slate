@@ -3,6 +3,7 @@
 //! cluster resolution, Coulomb surface friction, pocket capture, and trace logging.
 
 pub mod anisotropic_surface;
+pub mod break_dispersion;
 pub mod broadphase;
 pub mod collision_sensitivity;
 pub mod contact_graph;
@@ -30,6 +31,7 @@ pub mod trace_kinematics;
 pub mod trajectory_solver;
 
 pub use anisotropic_surface::PowderDistributionMap;
+pub use break_dispersion::{evaluate_break_dispersion, BreakScatterMetrics};
 pub use broadphase::{BroadphaseScheduler, ScheduledToi};
 pub use collision_sensitivity::{measure_shot_local_jacobian, CutSensitivityReport};
 pub use contact_graph::{ContactEdge, ContactWaveGraph};

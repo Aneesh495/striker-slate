@@ -10,6 +10,7 @@ pub mod gate_reporters;
 pub mod neg_controls;
 pub mod portfolio_checks;
 pub mod replay_tamper_suite;
+pub mod schema_validator;
 pub mod stress_tests;
 pub mod verifier;
 
@@ -32,5 +33,6 @@ pub use replay_tamper_suite::{
     run_replay_tamper_checks, verify_replay_physics_and_chain, ReplayTamperCase,
     ReplayTamperReport,
 };
+pub use schema_validator::{verify_bundle_json_schemas, SchemaContractIssue, SchemaContractReport};
 pub use stress_tests::{run_net_stress_checks, StressSuiteReport};
 pub use verifier::{verify_acceptance_bundle, VerificationReport, VerifyError};

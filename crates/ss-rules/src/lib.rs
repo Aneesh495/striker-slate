@@ -18,6 +18,7 @@ pub mod icf_glossary;
 pub mod match_history;
 pub mod match_series;
 pub mod notation;
+pub mod pgn_export;
 pub mod placement;
 pub mod puzzle_verifier;
 pub mod puzzles;
@@ -54,6 +55,7 @@ pub use icf_glossary::{audit_icf_clauses, IcfLawClause};
 pub use match_history::{summarize_replay_analytics, BoardScorecard, MatchAnalyticsSummary};
 pub use match_series::{MatchSeriesDirector, SeriesBoardResult};
 pub use notation::{CsnDocument, CsnMove};
+pub use pgn_export::{build_tournament_archive_book, TournamentArchiveBook};
 pub use placement::{
     baseline_world_pos, legal_baseline_intervals, nearest_legal_baseline_param,
     validate_striker_placement, BaselineInterval, PlacementCheck,

@@ -13,9 +13,11 @@ pub mod momentum_audit;
 pub mod multi_step_rk4;
 pub mod phase_space;
 pub mod plot_data;
+pub mod rail_accuracy_bench;
 pub mod regression_suite;
 pub mod scenarios;
 pub mod sensitivity;
+pub mod step_size_sweep;
 
 pub use analytic::{simulate_oracle_analytic, OracleBody, OracleResult};
 pub use cluster_bench::{
@@ -42,6 +44,10 @@ pub use momentum_audit::{
 pub use multi_step_rk4::{simulate_soft_contact_rk4, Rk4OracleResult};
 pub use phase_space::{map_shot_phase_stability, PhaseCell, PhaseSpaceStabilityReport};
 pub use plot_data::{summarize_oracle_distributions, HistogramBin, OraclePlotSummary};
+pub use rail_accuracy_bench::{run_multi_rail_accuracy_suite, RailBounceBenchmarkRow};
 pub use regression_suite::{run_symmetry_invariance_checks, SymmetryCheckResult};
 pub use scenarios::{generate_scenarios, OracleScenario, ScenarioRegime};
 pub use sensitivity::{measure_break_sensitivity, SensitivityProbe};
+pub use step_size_sweep::{
+    estimate_oracle_convergence_order, ConvergenceOrderFit, TimestepSweepRow,
+};

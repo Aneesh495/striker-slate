@@ -2,6 +2,7 @@ mod benchmark_suite;
 mod commands;
 mod commands_extended;
 mod report_export;
+mod tournament_cli;
 
 use std::env;
 use std::fs;
@@ -72,6 +73,7 @@ fn print_usage() {
          \tbundle-audit               Build Merkle evidence index and markdown gate scorecard\n\
          \tbench                      Run physics, bot search, oracle, and determinism throughput suite\n\
          \texport-html                Export standalone HTML verification report for an acceptance bundle\n\
+         \tswiss-tourney              Run a 4-bot Swiss tournament with live Elo tracking\n\
          \tserve                      Launch authoritative HTTP/WebSocket tabletop server\n"
     );
 }
@@ -298,6 +300,11 @@ fn main() -> ExitCode {
             let bundle = PathBuf::from(flag_value(&args, "--bundle").unwrap_or("evidence/acceptance_bundle"));
             let out_html = PathBuf::from(flag_value(&args, "--out").unwrap_or("evidence/acceptance_report.html"));
             report_export::export_acceptance_html_report(&bundle, &out_html)
+        }
+        "swiss-tourney" => {
+            let rounds: u32 = flag_value(&args, "--rounds").and_then(|s| s.parse().ok()).unwrap_or(3);
+            let plies: usize = flag_value(&args, "--plies").and_then(|s| s.parse().ok()).unwrap_or(28);
+            tournament_cli::run_swiss_elo_tournament_cli(&spec, rounds, plies, 20261222)
         }
         "serve" => {
             let host = flag_value(&args, "--host").unwrap_or("127.0.0.1").to_string();

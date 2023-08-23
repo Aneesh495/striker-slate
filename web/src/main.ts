@@ -5,7 +5,9 @@ import { CoachPanelController } from "./coach_panel.js";
 import { fetchRoomAnalysis } from "./csn_drawer.js";
 import { createEmptyEditorState, placeNextAvailablePiece } from "./editor.js";
 import { CustomBoardEditorController } from "./editor_panel.js";
+import { renderAuditBadgeList } from "./foul_audit_view.js";
 import { BoardInputController } from "./input.js";
+import { KeyboardHudManager } from "./keyboard_hud.js";
 import { renderPhysicsLabHtml } from "./physics_lab_ui.js";
 import { ReplayInspectorController } from "./replay_inspector_ui.js";
 import { ProceduralCarromSynth } from "./sound_synth.js";
@@ -38,6 +40,7 @@ class StrikerSlateApp {
   private tournamentPanel: TournamentDoublesPanel;
   private editorStudio: CustomBoardEditorController;
   private csnInspector: ReplayInspectorController;
+  private keyboardHud = new KeyboardHudManager();
   private winProbHistory: number[] = [0.5];
   private canvas = byId<HTMLCanvasElement>("carrom-canvas");
   private renderer = new CarromBoardRenderer(this.canvas);
@@ -451,12 +454,8 @@ class StrikerSlateApp {
     scrubber.value = scrubber.max;
 
     const list = byId<HTMLUListElement>("audit-log");
-    list.innerHTML = "";
-    for (const ev of snap.last_audit_events) {
-      const li = document.createElement("li");
-      li.textContent = JSON.stringify(ev);
-      list.appendChild(li);
-    }
+    renderAuditBadgeList(list, snap.last_audit_events);
+    void this.keyboardHud;
 
     const diff = (bLeft - wLeft) * 0.45 + (snap.scores[0] - snap.scores[1]) * 0.2;
     const estProb = 1 / (1 + Math.exp(-diff));

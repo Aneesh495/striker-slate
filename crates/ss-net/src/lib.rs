@@ -7,6 +7,7 @@ pub mod http_router;
 pub mod journal;
 pub mod lobby;
 pub mod matchmaking;
+pub mod metrics_exporter;
 pub mod protocol;
 pub mod protocol_v2;
 pub mod rate_limit;
@@ -23,6 +24,7 @@ pub use http_router::{handle_extended_route, serve_safe_static, HttpResponse};
 pub use journal::{JournalEntry, MatchJournal};
 pub use lobby::{PlayerRating, RatingLedger};
 pub use matchmaking::{MatchQueueTicket, MatchedPairing, MatchmakingQueue};
+pub use metrics_exporter::LatencyMetricsRecorder;
 pub use protocol::{
     BotSuggestReq, BotSuggestResp, CreateRoomReq, CreateRoomResp, NetError, PieceView,
     ReplayExportResp, RoomSnapshotView, ShotFrameView, SubmitShotReq, SubmitShotResp,
