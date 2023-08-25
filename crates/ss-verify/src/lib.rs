@@ -4,6 +4,7 @@
 pub mod adversarial_fuzz;
 pub mod calibration_audit;
 pub mod campaign;
+pub mod cross_surface_audit;
 pub mod determinism_cross_check;
 pub mod evidence_index;
 pub mod gate_reporters;
@@ -19,6 +20,9 @@ pub use calibration_audit::{audit_calibration_report, CalibrationAuditCheck};
 pub use campaign::{
     run_acceptance_campaign, run_ranked_tournament, AcceptanceBundleManifest,
     CampaignConfig, GateStatus, PortfolioDemoReport, TournamentReport, TournamentStanding,
+};
+pub use cross_surface_audit::{
+    verify_cross_surface_invariants, CrossSurfaceAuditReport, SurfaceInvarianceRow,
 };
 pub use determinism_cross_check::{
     run_bit_identical_determinism_suite, DeterminismCrossCheckReport, DeterminismRunCheck,

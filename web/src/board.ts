@@ -1,3 +1,4 @@
+import { BoardEffectsLayer } from "./effects_overlay.js";
 import { PieceView, RoomSnapshotView, Seat, ShotFrameView } from "./types.js";
 
 export interface AimOverlayState {
@@ -61,6 +62,7 @@ export class CarromBoardRenderer {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
   public viewport: BoardViewport = { zoom: 1.0, panX: 0, panY: 0 };
+  public effects: BoardEffectsLayer = new BoardEffectsLayer();
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -130,6 +132,7 @@ export class CarromBoardRenderer {
       }
     }
 
+    this.effects.drawOverlay(ctx);
     ctx.restore();
   }
 

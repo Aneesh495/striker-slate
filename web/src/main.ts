@@ -9,6 +9,7 @@ import { renderAuditBadgeList } from "./foul_audit_view.js";
 import { BoardInputController } from "./input.js";
 import { KeyboardHudManager } from "./keyboard_hud.js";
 import { renderPhysicsLabHtml } from "./physics_lab_ui.js";
+import { PuzzleBrowserController } from "./puzzle_browser.js";
 import { ReplayInspectorController } from "./replay_inspector_ui.js";
 import { ProceduralCarromSynth } from "./sound_synth.js";
 import { renderKinematicsSparklineSvg, renderWinProbTimelineSvg } from "./telemetry_charts.js";
@@ -40,6 +41,7 @@ class StrikerSlateApp {
   private tournamentPanel: TournamentDoublesPanel;
   private editorStudio: CustomBoardEditorController;
   private csnInspector: ReplayInspectorController;
+  private puzzleBrowser: PuzzleBrowserController;
   private keyboardHud = new KeyboardHudManager();
   private winProbHistory: number[] = [0.5];
   private canvas = byId<HTMLCanvasElement>("carrom-canvas");
@@ -87,6 +89,12 @@ class StrikerSlateApp {
       onStatusMessage: (msg) => this.setLiveStatus(msg),
     });
     this.csnInspector = new ReplayInspectorController(byId("csn-inspector-box"));
+    this.puzzleBrowser = new PuzzleBrowserController(byId("puzzle-browser-box"), (puzzleId) => {
+      byId<HTMLSelectElement>("mode-select").value = "training-puzzle";
+      byId("puzzle-row").classList.remove("hidden");
+      byId<HTMLSelectElement>("puzzle-select").value = puzzleId;
+      void this.createMatch();
+    });
     this.canvas.addEventListener("click", (ev) => {
       if (!this.editorStudio.isActive()) return;
       const [wx, wy] = this.renderer.clientToWorld(ev.clientX, ev.clientY);
@@ -108,6 +116,7 @@ class StrikerSlateApp {
         opt.textContent = `${p.title} (${p.difficulty})`;
         sel.appendChild(opt);
       }
+      this.puzzleBrowser.setPuzzles(puzzles);
     } catch {
       // Ignore if offline before server boot
     }
@@ -306,6 +315,7 @@ class StrikerSlateApp {
       if (evStr.includes("PiecePocketed")) {
         this.audio.playPocketChime();
         this.synth.playPocketDrop();
+        this.renderer.effects.spawnPocketPulse(0);
       } else if (evStr.includes("StrikerFaultDue")) {
         this.synth.playFoulChime();
       } else {

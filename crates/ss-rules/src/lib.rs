@@ -25,6 +25,7 @@ pub mod puzzles;
 pub mod puzzles_pack;
 pub mod record_diff;
 pub mod replay;
+pub mod replay_repair;
 pub mod rules_audit;
 pub mod spec;
 pub mod tournament_rules;
@@ -65,6 +66,9 @@ pub use puzzles::{builtin_puzzles, evaluate_puzzle_outcome, PuzzleObjective, Puz
 pub use puzzles_pack::{extended_puzzle_pack, generate_procedural_puzzle, PuzzlePackStats};
 pub use record_diff::{diff_replays, ReplayDiffReport};
 pub use replay::{BoardSnapshotV1, MatchReplayV1, ReplayTurnV1};
+pub use replay_repair::{
+    pinpoint_first_replay_divergence, ReplayAlignmentDiagnosis, ReplayDivergencePoint,
+};
 pub use rules_audit::audit_match_invariants;
 pub use spec::{BoardSpec, GameMode, RulesProfile, RulesProfileKind, RULES_SCHEMA_VERSION};
 pub use tournament_rules::{BracketPlayer, PairedFixture, TournamentBracket};

@@ -8,6 +8,7 @@ pub mod convergence_study;
 pub mod divergence_analyzer;
 pub mod edge_case_suite;
 pub mod energy_audit;
+pub mod energy_drift_profiler;
 pub mod exact_two_body;
 pub mod momentum_audit;
 pub mod multi_step_rk4;
@@ -36,6 +37,9 @@ pub use edge_case_suite::{run_physics_edge_torture_suite, EdgeTortureOutcome};
 pub use energy_audit::{
     audit_scenarios, run_thermodynamic_energy_audit, EnergyAuditRecord, EnergyAuditSuiteReport,
     PassivityVerdict,
+};
+pub use energy_drift_profiler::{
+    audit_break_energy_profile, profile_trace_energy_decay, EnergyDriftProfile, FrameKineticPoint,
 };
 pub use exact_two_body::{verify_closed_form_two_body, ExactTwoBodyVerification};
 pub use momentum_audit::{

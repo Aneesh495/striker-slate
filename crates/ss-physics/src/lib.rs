@@ -13,6 +13,7 @@ pub mod engine;
 pub mod error;
 pub mod friction;
 pub mod geometry;
+pub mod impact_impulse_log;
 pub mod pocket_geometry_exact;
 pub mod pocket_lip;
 pub mod rail_fillet_corner;
@@ -44,6 +45,7 @@ pub use engine::{
 };
 pub use error::PhysicsError;
 pub use geometry::{pocket_centers, BoardBoundaryHit, PocketCaptureCheck};
+pub use impact_impulse_log::{ImpulseEventLedger, ImpulseEventRecord};
 pub use pocket_geometry_exact::{evaluate_bevel_pocket_transition, PocketLipContact};
 pub use pocket_lip::{evaluate_pocket_rim_interaction, PocketRimOutcome};
 pub use rail_fillet_corner::{detect_pocket_jaw_fillet_contact, CornerJawContact};

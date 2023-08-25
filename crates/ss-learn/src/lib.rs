@@ -4,6 +4,7 @@
 
 pub mod ablation;
 pub mod attention;
+pub mod checkpoint_eval;
 pub mod cross_attn_net;
 pub mod curriculum;
 pub mod curriculum_scheduler;
@@ -16,6 +17,7 @@ pub mod feature_importance;
 pub mod features;
 pub mod gradient_check;
 pub mod layer_norm;
+pub mod lr_finder;
 pub mod lr_schedule;
 pub mod model_registry;
 pub mod network;
@@ -29,6 +31,7 @@ pub mod value_ensemble;
 
 pub use ablation::{run_curriculum_ablation, AblationEntry, AblationSuiteReport};
 pub use attention::{AttnCache, AttnGrads, SelfAttentionBlock};
+pub use checkpoint_eval::{evaluate_checkpoints_cross_surface, CheckpointSurfaceMatrixEntry};
 pub use cross_attn_net::{AttnNetCache, AttnPolicyValueNet};
 pub use curriculum::{train_single_seed, CurriculumConfig, EpochMetric, SeedTrainingResult};
 pub use curriculum_scheduler::AdaptiveCurriculumScheduler;
@@ -54,6 +57,7 @@ pub use features::{
 };
 pub use gradient_check::{verify_net_gradients_finite_diff, GradientCheckResult};
 pub use layer_norm::{LayerNorm, LayerNormCache};
+pub use lr_finder::{run_exponential_lr_range_test, LrFinderReport, LrRangePoint};
 pub use lr_schedule::{CosineWarmupSchedule, EmaWeightShadow};
 pub use model_registry::{ModelArtifactBundle, ModelCheckpointMetadata, MODEL_REGISTRY_SCHEMA};
 pub use network::{ForwardCache, ModelWeightsV1, PolicyValueNet};

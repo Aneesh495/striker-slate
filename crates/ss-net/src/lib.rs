@@ -11,6 +11,7 @@ pub mod metrics_exporter;
 pub mod protocol;
 pub mod protocol_v2;
 pub mod rate_limit;
+pub mod rate_limiter_v2;
 pub mod reconcile;
 pub mod replay_stream;
 pub mod room;
@@ -32,6 +33,7 @@ pub use protocol::{
 };
 pub use protocol_v2::{create_custom_board_room, CustomBoardReq, RoomAnalysisResp};
 pub use rate_limit::TokenBucketLimiter;
+pub use rate_limiter_v2::{RateCheckDecision, SlidingWindowLimiter};
 pub use reconcile::{simulate_jitter_reconciliation, JitterRecoveryReport};
 pub use replay_stream::{
     compute_snapshot_delta, dequantize_frames, quantize_frames, CompactFramePacket,
