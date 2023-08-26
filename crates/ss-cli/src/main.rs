@@ -3,6 +3,7 @@ mod commands;
 mod commands_extended;
 mod report_export;
 mod tournament_cli;
+mod verify_bundle_cli;
 
 use std::env;
 use std::fs;
@@ -74,6 +75,7 @@ fn print_usage() {
          \tbench                      Run physics, bot search, oracle, and determinism throughput suite\n\
          \texport-html                Export standalone HTML verification report for an acceptance bundle\n\
          \tswiss-tourney              Run a 4-bot Swiss tournament with live Elo tracking\n\
+         \tinspect-bundle             Print detailed diagnostics across G02-G06 acceptance artifacts\n\
          \tserve                      Launch authoritative HTTP/WebSocket tabletop server\n"
     );
 }
@@ -305,6 +307,10 @@ fn main() -> ExitCode {
             let rounds: u32 = flag_value(&args, "--rounds").and_then(|s| s.parse().ok()).unwrap_or(3);
             let plies: usize = flag_value(&args, "--plies").and_then(|s| s.parse().ok()).unwrap_or(28);
             tournament_cli::run_swiss_elo_tournament_cli(&spec, rounds, plies, 20261222)
+        }
+        "inspect-bundle" => {
+            let bundle = PathBuf::from(flag_value(&args, "--bundle").unwrap_or("evidence/acceptance_bundle"));
+            verify_bundle_cli::inspect_full_bundle_cli(&bundle)
         }
         "serve" => {
             let host = flag_value(&args, "--host").unwrap_or("127.0.0.1").to_string();

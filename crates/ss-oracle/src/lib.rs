@@ -14,6 +14,7 @@ pub mod momentum_audit;
 pub mod multi_step_rk4;
 pub mod phase_space;
 pub mod plot_data;
+pub mod pocket_boundary_probe;
 pub mod rail_accuracy_bench;
 pub mod regression_suite;
 pub mod scenarios;
@@ -48,6 +49,7 @@ pub use momentum_audit::{
 pub use multi_step_rk4::{simulate_soft_contact_rk4, Rk4OracleResult};
 pub use phase_space::{map_shot_phase_stability, PhaseCell, PhaseSpaceStabilityReport};
 pub use plot_data::{summarize_oracle_distributions, HistogramBin, OraclePlotSummary};
+pub use pocket_boundary_probe::{run_pocket_boundary_transition_probe, PocketLipProbeSample};
 pub use rail_accuracy_bench::{run_multi_rail_accuracy_suite, RailBounceBenchmarkRow};
 pub use regression_suite::{run_symmetry_invariance_checks, SymmetryCheckResult};
 pub use scenarios::{generate_scenarios, OracleScenario, ScenarioRegime};

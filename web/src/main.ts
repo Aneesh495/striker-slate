@@ -8,6 +8,7 @@ import { CustomBoardEditorController } from "./editor_panel.js";
 import { renderAuditBadgeList } from "./foul_audit_view.js";
 import { BoardInputController } from "./input.js";
 import { KeyboardHudManager } from "./keyboard_hud.js";
+import { MatchHistoryDrawer } from "./match_history_ui.js";
 import { renderPhysicsLabHtml } from "./physics_lab_ui.js";
 import { PuzzleBrowserController } from "./puzzle_browser.js";
 import { ReplayInspectorController } from "./replay_inspector_ui.js";
@@ -42,6 +43,7 @@ class StrikerSlateApp {
   private editorStudio: CustomBoardEditorController;
   private csnInspector: ReplayInspectorController;
   private puzzleBrowser: PuzzleBrowserController;
+  private matchHistory: MatchHistoryDrawer;
   private keyboardHud = new KeyboardHudManager();
   private winProbHistory: number[] = [0.5];
   private canvas = byId<HTMLCanvasElement>("carrom-canvas");
@@ -95,6 +97,7 @@ class StrikerSlateApp {
       byId<HTMLSelectElement>("puzzle-select").value = puzzleId;
       void this.createMatch();
     });
+    this.matchHistory = new MatchHistoryDrawer(document.getElementById("ply-history-box"));
     this.canvas.addEventListener("click", (ev) => {
       if (!this.editorStudio.isActive()) return;
       const [wx, wy] = this.renderer.clientToWorld(ev.clientX, ev.clientY);
@@ -475,6 +478,7 @@ class StrikerSlateApp {
       this.winProbHistory.push(estProb);
     }
     this.tournamentPanel.renderSeatRotation(snap);
+    this.matchHistory.recordSnapshot(snap);
     byId("kinematics-chart-box").innerHTML = renderKinematicsSparklineSvg(snap.last_frames);
     byId("winprob-chart-box").innerHTML = renderWinProbTimelineSvg(this.winProbHistory);
 

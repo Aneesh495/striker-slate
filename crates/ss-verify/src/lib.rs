@@ -2,6 +2,7 @@
 //! and semantic negative control suite for Striker Slate.
 
 pub mod adversarial_fuzz;
+pub mod adversarial_physics_checks;
 pub mod calibration_audit;
 pub mod campaign;
 pub mod cross_surface_audit;
@@ -16,6 +17,9 @@ pub mod stress_tests;
 pub mod verifier;
 
 pub use adversarial_fuzz::{run_adversarial_fuzz_suite, FuzzSuiteReport};
+pub use adversarial_physics_checks::{
+    verify_high_speed_anti_tunneling, AntiTunnelingProbeResult,
+};
 pub use calibration_audit::{audit_calibration_report, CalibrationAuditCheck};
 pub use campaign::{
     run_acceptance_campaign, run_ranked_tournament, AcceptanceBundleManifest,

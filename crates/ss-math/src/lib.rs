@@ -7,6 +7,7 @@ pub mod fft_spectral;
 pub mod fixed;
 pub mod geometry2d;
 pub mod hash;
+pub mod histogram2d;
 pub mod homography;
 pub mod interval;
 pub mod kalman;
@@ -34,6 +35,7 @@ pub use geometry2d::{
     segment_intersection, SightlineClearance,
 };
 pub use hash::{sha256_bytes, sha256_hex, DigestBuilder};
+pub use histogram2d::SpatialHistogram2D;
 pub use homography::{estimate_homography_dlt, Homography3x3, LensDistortion};
 pub use interval::{classify_interval_disk_separation, GrazingInclusion, IntervalFx};
 pub use kalman::DiskStateEkf;

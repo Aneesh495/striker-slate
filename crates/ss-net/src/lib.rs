@@ -16,6 +16,7 @@ pub mod reconcile;
 pub mod replay_stream;
 pub mod room;
 pub mod room_archive;
+pub mod room_snapshots_v2;
 pub mod server;
 pub mod spectator;
 
@@ -41,5 +42,6 @@ pub use replay_stream::{
 };
 pub use room::{AuthoritativeRoom, RoomManager};
 pub use room_archive::{ArchivedMatchSummary, CompletedMatchArchive};
+pub use room_snapshots_v2::{RewindDiffSummary, RoomSnapshotTimeline};
 pub use server::{serve_blocking, ServerConfig};
 pub use spectator::{SpectatorHub, SpectatorRoomFeed, SpectatorTelemetryPoint};

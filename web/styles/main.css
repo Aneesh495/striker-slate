@@ -557,3 +557,20 @@ body {
   font-size: 0.76rem;
   color: var(--muted);
 }
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.8fr 1fr;
+  gap: 6px;
+  font-size: 0.72rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: var(--surface-alt);
+  color: var(--muted);
+}

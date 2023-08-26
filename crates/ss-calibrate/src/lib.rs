@@ -1,6 +1,7 @@
 //! Calibration pipeline separating deterministic synthetic geometry benchmarks
 //! from consented high-frame-rate physical Carrom trials.
 
+pub mod calibration_diff;
 pub mod clip_quality_gate;
 pub mod grid_search_fit;
 pub mod homography_cal;
@@ -17,6 +18,7 @@ pub mod uncertainty_prop;
 pub mod video_pipeline_e2e;
 pub mod video_track;
 
+pub use calibration_diff::{compare_calibration_fits, CalibrationDriftComparison};
 pub use clip_quality_gate::{validate_physical_clip_quality, ClipQualityReport};
 pub use grid_search_fit::{joint_optimize_calibration_params, JointSurfaceCalibrationFit};
 pub use homography_cal::{calibrate_camera_from_markers, CameraCalibrationResult};
