@@ -17,6 +17,7 @@ pub mod plot_data;
 pub mod pocket_boundary_probe;
 pub mod rail_accuracy_bench;
 pub mod regression_suite;
+pub mod rk_comparison;
 pub mod scenarios;
 pub mod sensitivity;
 pub mod step_size_sweep;
@@ -52,6 +53,7 @@ pub use plot_data::{summarize_oracle_distributions, HistogramBin, OraclePlotSumm
 pub use pocket_boundary_probe::{run_pocket_boundary_transition_probe, PocketLipProbeSample};
 pub use rail_accuracy_bench::{run_multi_rail_accuracy_suite, RailBounceBenchmarkRow};
 pub use regression_suite::{run_symmetry_invariance_checks, SymmetryCheckResult};
+pub use rk_comparison::{compare_heun_sliding_accuracy, SlidingStepComparison};
 pub use scenarios::{generate_scenarios, OracleScenario, ScenarioRegime};
 pub use sensitivity::{measure_break_sensitivity, SensitivityProbe};
 pub use step_size_sweep::{

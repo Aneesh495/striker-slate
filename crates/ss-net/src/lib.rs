@@ -3,6 +3,7 @@
 
 pub mod admin_metrics;
 pub mod auth_token;
+pub mod heartbeat;
 pub mod http_router;
 pub mod journal;
 pub mod lobby;
@@ -19,9 +20,11 @@ pub mod room_archive;
 pub mod room_snapshots_v2;
 pub mod server;
 pub mod spectator;
+pub mod ws_protocol;
 
 pub use admin_metrics::{export_replay_as_csn, ServerMetricsSnapshot};
 pub use auth_token::{RoomTokenAuthority, SignedSeatToken};
+pub use heartbeat::{ClientHeartbeat, SessionHeartbeatRegistry};
 pub use http_router::{handle_extended_route, serve_safe_static, HttpResponse};
 pub use journal::{JournalEntry, MatchJournal};
 pub use lobby::{PlayerRating, RatingLedger};
@@ -45,3 +48,4 @@ pub use room_archive::{ArchivedMatchSummary, CompletedMatchArchive};
 pub use room_snapshots_v2::{RewindDiffSummary, RoomSnapshotTimeline};
 pub use server::{serve_blocking, ServerConfig};
 pub use spectator::{SpectatorHub, SpectatorRoomFeed, SpectatorTelemetryPoint};
+pub use ws_protocol::WsWireFrame;

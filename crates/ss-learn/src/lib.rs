@@ -9,6 +9,7 @@ pub mod cross_attn_net;
 pub mod curriculum;
 pub mod curriculum_scheduler;
 pub mod dataset_export;
+pub mod dataset_stats;
 pub mod diagnostics;
 pub mod distill_loss;
 pub mod eval;
@@ -37,6 +38,9 @@ pub use cross_attn_net::{AttnNetCache, AttnPolicyValueNet};
 pub use curriculum::{train_single_seed, CurriculumConfig, EpochMetric, SeedTrainingResult};
 pub use curriculum_scheduler::AdaptiveCurriculumScheduler;
 pub use dataset_export::{export_split_manifest_jsonl, FeatureScaler};
+pub use dataset_stats::{
+    audit_split_feature_shift, FeatureDistributionSummary, SplitCovariateAudit,
+};
 pub use diagnostics::{compute_model_diagnostics, CalibrationBin, ModelDiagnosticsReport};
 pub use distill_loss::{
     kl_policy_loss_and_grad, train_distillation_minibatch, DistillationStepMetrics,

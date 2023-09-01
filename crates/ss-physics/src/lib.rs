@@ -4,6 +4,7 @@
 
 pub mod anisotropic_surface;
 pub mod break_dispersion;
+pub mod break_energy_budget;
 pub mod broadphase;
 pub mod collision_sensitivity;
 pub mod contact_graph;
@@ -14,6 +15,7 @@ pub mod error;
 pub mod friction;
 pub mod geometry;
 pub mod impact_impulse_log;
+pub mod impulse_balance;
 pub mod pocket_geometry_exact;
 pub mod pocket_lip;
 pub mod rail_fillet_corner;
@@ -34,6 +36,7 @@ pub mod trajectory_solver;
 
 pub use anisotropic_surface::PowderDistributionMap;
 pub use break_dispersion::{evaluate_break_dispersion, BreakScatterMetrics};
+pub use break_energy_budget::{analyze_break_energy_partition, BreakEnergyPartition};
 pub use broadphase::{BroadphaseScheduler, ScheduledToi};
 pub use collision_sensitivity::{measure_shot_local_jacobian, CutSensitivityReport};
 pub use contact_graph::{ContactEdge, ContactWaveGraph};
@@ -47,6 +50,7 @@ pub use engine::{
 pub use error::PhysicsError;
 pub use geometry::{pocket_centers, BoardBoundaryHit, PocketCaptureCheck};
 pub use impact_impulse_log::{ImpulseEventLedger, ImpulseEventRecord};
+pub use impulse_balance::{solve_closed_form_two_body_impulse, PairwiseCollisionResult};
 pub use pocket_geometry_exact::{evaluate_bevel_pocket_transition, PocketLipContact};
 pub use pocket_lip::{evaluate_pocket_rim_interaction, PocketRimOutcome};
 pub use rail_fillet_corner::{detect_pocket_jaw_fillet_contact, CornerJawContact};

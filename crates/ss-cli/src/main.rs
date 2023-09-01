@@ -1,6 +1,7 @@
 mod benchmark_suite;
 mod commands;
 mod commands_extended;
+mod pipeline_runner;
 mod report_export;
 mod tournament_cli;
 mod verify_bundle_cli;
@@ -76,6 +77,7 @@ fn print_usage() {
          \texport-html                Export standalone HTML verification report for an acceptance bundle\n\
          \tswiss-tourney              Run a 4-bot Swiss tournament with live Elo tracking\n\
          \tinspect-bundle             Print detailed diagnostics across G02-G06 acceptance artifacts\n\
+         \tpreflight                  Run pre-release ICF, rack, physics, and bundle checks\n\
          \tserve                      Launch authoritative HTTP/WebSocket tabletop server\n"
     );
 }
@@ -311,6 +313,11 @@ fn main() -> ExitCode {
         "inspect-bundle" => {
             let bundle = PathBuf::from(flag_value(&args, "--bundle").unwrap_or("evidence/acceptance_bundle"));
             verify_bundle_cli::inspect_full_bundle_cli(&bundle)
+        }
+        "preflight" => {
+            let bundle = flag_value(&args, "--bundle").map(PathBuf::from);
+            let out_dir = PathBuf::from(flag_value(&args, "--out-dir").unwrap_or("evidence/preflight"));
+            pipeline_runner::run_release_preflight_cli(&spec, bundle.as_deref(), &out_dir)
         }
         "serve" => {
             let host = flag_value(&args, "--host").unwrap_or("127.0.0.1").to_string();

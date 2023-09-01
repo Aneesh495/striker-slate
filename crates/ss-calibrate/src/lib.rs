@@ -9,6 +9,7 @@ pub mod pipeline;
 pub mod pocket_cal;
 pub mod pocket_geometry_fit;
 pub mod profile_fit;
+pub mod residual_diagnostics;
 pub mod surface_comparison;
 pub mod synth_video_gen;
 pub mod synthetic_video_bench;
@@ -33,6 +34,9 @@ pub use pocket_geometry_fit::{
     fit_effective_pocket_capture_radius, PocketCaptureModelFit, PocketEntryTrial,
 };
 pub use profile_fit::{build_calibrated_surface_profile, CalibratedProfileSummary};
+pub use residual_diagnostics::{
+    diagnose_track_fit_residuals, DecelerationResidualDiagnostics,
+};
 pub use surface_comparison::{compare_standard_surface_profiles, SurfaceBenchmarkRow};
 pub use synth_video_gen::synthesize_high_fps_slide_track;
 pub use synthetic_video_bench::{

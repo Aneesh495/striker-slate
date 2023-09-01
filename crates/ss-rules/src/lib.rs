@@ -11,6 +11,7 @@ pub mod endgame_adjudicator;
 pub mod error;
 pub mod events;
 pub mod foul_ledger;
+pub mod foul_recovery;
 pub mod fsm;
 pub mod handicap_profiles;
 pub mod icf_audit_report;
@@ -24,6 +25,7 @@ pub mod placement;
 pub mod puzzle_verifier;
 pub mod puzzles;
 pub mod puzzles_pack;
+pub mod queen_edge_cases;
 pub mod record_diff;
 pub mod replay;
 pub mod replay_repair;
@@ -46,6 +48,7 @@ pub use events::{
     ContactSummary, PhysicsShotOutcome, PocketedPieceEvent, ShotIntent, StrikerPocketEvent,
 };
 pub use foul_ledger::{FoulLedgerEntry, InfractionKind, MatchFoulLedger};
+pub use foul_recovery::{restore_multiple_pieces_to_center, RestoredPiecePlacement};
 pub use fsm::{
     BoardEndReason, DueState, MatchPhase, MatchState, QueenState, RuleAuditEvent, TurnResolution,
 };
@@ -66,6 +69,7 @@ pub use placement::{
 pub use puzzle_verifier::{profile_puzzle_geometry, PuzzleDifficultyEstimate};
 pub use puzzles::{builtin_puzzles, evaluate_puzzle_outcome, PuzzleObjective, PuzzleSpec};
 pub use puzzles_pack::{extended_puzzle_pack, generate_procedural_puzzle, PuzzlePackStats};
+pub use queen_edge_cases::{inspect_queen_eligibility, QueenEligibilityReport};
 pub use record_diff::{diff_replays, ReplayDiffReport};
 pub use replay::{BoardSnapshotV1, MatchReplayV1, ReplayTurnV1};
 pub use replay_repair::{
