@@ -12,6 +12,7 @@ import { MatchHistoryDrawer } from "./match_history_ui.js";
 import { renderPhysicsLabHtml } from "./physics_lab_ui.js";
 import { PuzzleBrowserController } from "./puzzle_browser.js";
 import { ReplayInspectorController } from "./replay_inspector_ui.js";
+import { RoomLobbyController } from "./room_lobby_ui.js";
 import { ProceduralCarromSynth } from "./sound_synth.js";
 import { renderKinematicsSparklineSvg, renderWinProbTimelineSvg } from "./telemetry_charts.js";
 import { renderShotTelemetrySvg } from "./telemetry_panel.js";
@@ -44,6 +45,7 @@ class StrikerSlateApp {
   private csnInspector: ReplayInspectorController;
   private puzzleBrowser: PuzzleBrowserController;
   private matchHistory: MatchHistoryDrawer;
+  private roomLobby: RoomLobbyController;
   private keyboardHud = new KeyboardHudManager();
   private winProbHistory: number[] = [0.5];
   private canvas = byId<HTMLCanvasElement>("carrom-canvas");
@@ -98,6 +100,7 @@ class StrikerSlateApp {
       void this.createMatch();
     });
     this.matchHistory = new MatchHistoryDrawer(document.getElementById("ply-history-box"));
+    this.roomLobby = new RoomLobbyController(document.getElementById("lobby-invite-box"));
     this.canvas.addEventListener("click", (ev) => {
       if (!this.editorStudio.isActive()) return;
       const [wx, wy] = this.renderer.clientToWorld(ev.clientX, ev.clientY);
@@ -259,6 +262,7 @@ class StrikerSlateApp {
       for (const [s, tok] of resp.seat_tokens) {
         this.seatTokens.set(s, tok);
       }
+      this.roomLobby.renderInvitePanel(resp.room_id, this.seatTokens);
       this.applySnapshot(resp.snapshot);
       this.api.connectWebSocket(
         resp.room_id,
