@@ -1,0 +1,62 @@
+name: Striker Slate CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-and-verification:
+    name: Rust Build, Workspace Tests & Gate Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and target artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.toml') }}
+
+      - name: Build release binary
+        run: cargo build --workspace --release
+
+      - name: Run full workspace unit and integration test suite
+        run: cargo test --workspace --release
+
+      - name: Run CLI diagnostics, preflight, puzzle, and fuzz checks
+        run: |
+          mkdir -p /tmp/ss_ci
+          ./target/release/striker-slate doctor
+          ./target/release/striker-slate preflight --out-dir /tmp/ss_ci/preflight
+          ./target/release/striker-slate puzzle
+          ./target/release/striker-slate fuzz
+          ./target/release/striker-slate bench --shots 40 --oracle 30
+          rm -rf /tmp/ss_ci
+
+  web-and-docs-lint:
+    name: TypeScript Check & Documentation Policy Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Compile browser TypeScript bundle cleanly
+        run: npx --yes -p typescript tsc -p web/tsconfig.json
+
+      - name: Enforce documentation formatting and prose policy
+        run: python3 scripts/lint_docs.py

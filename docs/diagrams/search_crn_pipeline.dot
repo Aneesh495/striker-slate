@@ -1,0 +1,21 @@
+digraph SearchCrnPipeline {
+
+  rankdir=LR;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  board [label="MatchState\nLegal Baseline & Active Team", fillcolor="#eef2ff"];
+  gen [label="Candidate Generator\nDirect, Follow, Cut, Rail Bank, Carom", fillcolor="#ecfeff"];
+  dp [label="Endgame Transition\nExact Depth-2 Solver if <= 5 Pieces", fillcolor="#f0fdf4"];
+  crn [label="Common Random Numbers (CRN)\nShared Noise Draws Across Candidates", fillcolor="#fff7ed"];
+  cem [label="Cross-Entropy Refinement\nSequential Halving Budget", fillcolor="#f0fdf4"];
+  best [label="Robust Selected ShotIntent\nUtility + Foul Margin", fillcolor="#fef2f2"];
+  board -> gen -> crn -> cem -> best;
+  board -> dp [label="endgame branch"];
+  dp -> best;
+}

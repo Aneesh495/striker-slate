@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<text x="40" y="34" font-size="19" font-weight="bold" fill="#0f172a">Synthetic Calibration: Slide Distance vs Initial Speed (Strict Origin Isolation)</text>
+<rect x="90" y="95" width="840" height="390" fill="none" stroke="#cbd5e1"/>
+<circle cx="157" cy="402" r="5" fill="#2563eb"/>
+<circle cx="345" cy="329" r="5" fill="#2563eb"/>
+<circle cx="533" cy="230" r="5" fill="#2563eb"/>
+<circle cx="655" cy="151" r="5" fill="#2563eb"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="3" points="157,402 345,329 533,230 655,151"/>
+<circle cx="251" cy="395" r="5" fill="#d97706"/>
+<circle cx="439" cy="331" r="5" fill="#d97706"/>
+<circle cx="627" cy="248" r="5" fill="#d97706"/>
+<circle cx="815" cy="145" r="5" fill="#d97706"/>
+<polyline fill="none" stroke="#d97706" stroke-width="3" points="251,395 439,331 627,248 815,145"/>
+</svg>

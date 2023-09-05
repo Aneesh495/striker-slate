@@ -1,0 +1,21 @@
+digraph PgsPassivityStep {
+
+  rankdir=TB;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  start [label="Active Moving Bodies\n(vx, vy, omega)", fillcolor="#eef2ff"];
+  toi [label="Swept Disk-Disk & Disk-Wall TOI\nSpatial Grid Broadphase", fillcolor="#ecfeff"];
+  cluster [label="Build Contact Cluster\n20-micron Touch Tolerance", fillcolor="#ecfeff"];
+  pgs [label="Projected Gauss-Seidel Iterations\nNormal Restitution + Coulomb Friction", fillcolor="#f0fdf4"];
+  passivity [label="Thermodynamic Passivity Check\nScale Post-Impulse Velocities if dKE > 0", fillcolor="#fff7ed"];
+  friction [label="Powdered Surface Deceleration\nStriker & Coin Kinetic-to-Static Stop", fillcolor="#f0fdf4"];
+  pockets [label="Pocket Lip & Bevel Drop Test\n4.45 cm ICF Pocket Threshold", fillcolor="#fef2f2"];
+  start -> toi -> cluster -> pgs -> passivity -> friction -> pockets;
+  pockets -> start [label="substep while KE > 0", style=dashed];
+}

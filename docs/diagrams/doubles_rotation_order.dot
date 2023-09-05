@@ -1,0 +1,22 @@
+digraph DoublesRotationOrder {
+
+  rankdir=LR;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  s0 [label="Seat 0: Team A1\n(South Baseline)", fillcolor="#eef2ff"];
+  s1 [label="Seat 1: Team B1\n(East Baseline)", fillcolor="#fff7ed"];
+  s2 [label="Seat 2: Team A2\n(North Baseline)", fillcolor="#eef2ff"];
+  s3 [label="Seat 3: Team B2\n(West Baseline)", fillcolor="#fff7ed"];
+  s0 -> s1 [label="counter-clockwise"];
+  s1 -> s2 [label="counter-clockwise"];
+  s2 -> s3 [label="counter-clockwise"];
+  s3 -> s0 [label="counter-clockwise"];
+  s0 -> s2 [dir=both, style=dashed, label="Team A Partners"];
+  s1 -> s3 [dir=both, style=dashed, label="Team B Partners"];
+}

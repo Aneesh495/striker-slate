@@ -5,7 +5,7 @@ TSC := $(shell command -v tsc 2>/dev/null || echo /Users/aneeshkrishna/.local/sh
 PYTHON := python3
 DOT := dot
 
-.PHONY: all bootstrap doctor build test demo oracle-check train tournament calibrate acceptance verify neg-controls docs plots loc-audit release clean
+.PHONY: all bootstrap doctor build test demo oracle-check train tournament calibrate acceptance verify neg-controls docs lint-docs plots loc-audit release clean
 
 all: build
 
@@ -56,6 +56,9 @@ demo: build
 
 docs:
 	@$(PYTHON) scripts/render_diagrams.py
+	@$(PYTHON) scripts/lint_docs.py
+
+lint-docs:
 	@$(PYTHON) scripts/lint_docs.py
 
 plots:

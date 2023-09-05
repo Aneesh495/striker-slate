@@ -1,0 +1,20 @@
+digraph CalibrationOriginIsolation {
+
+  rankdir=TB;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  synth [label="MeasurementOrigin::Synthetic\nRendered Calibration Clips", fillcolor="#ecfeff"];
+  real [label="MeasurementOrigin::RealPhysicalTrial\nLocked Optional Field Import", fillcolor="#fff7ed"];
+  homog [label="Homography Calibration\nRANSAC DLT + Corner Targets", fillcolor="#f0fdf4"];
+  track [label="Savitzky-Golay Filter\nStop Distance & Deceleration", fillcolor="#f0fdf4"];
+  fit [label="Grid Search + Huber Fit\nPowdered Friction & Rail Restitution", fillcolor="#eef2ff"];
+  gate [label="G05 Zero-Future-Info Check\nStrict Origin Isolation Verified", fillcolor="#fef2f2"];
+  synth -> homog -> track -> fit -> gate;
+  real -> gate [style=dashed, label="never mixed silently"];
+}

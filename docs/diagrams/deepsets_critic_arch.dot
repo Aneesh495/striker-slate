@@ -1,0 +1,20 @@
+digraph DeepSetsCriticArch {
+
+  rankdir=LR;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  pieces [label="Up to 19 Piece Tokens\n(x, y, dist_pocket, on_board, color)", fillcolor="#eef2ff"];
+  encoder [label="Shared MLP Token Encoder\nLayerNorm + SiLU", fillcolor="#ecfeff"];
+  pool [label="Permutation-Invariant Pooling\nMean + Max + Cross-Attention", fillcolor="#f0fdf4"];
+  ctx [label="Match Context Features\nTurn, Queen State, Scores, Fouls", fillcolor="#fff7ed"];
+  heads [label="Dual Heads\nState Value (-1..1) & Success Prob", fillcolor="#fef2f2"];
+  pieces -> encoder -> pool -> heads;
+  ctx -> pool;
+  ctx -> heads;
+}

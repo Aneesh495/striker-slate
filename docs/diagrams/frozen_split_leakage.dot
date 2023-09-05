@@ -1,0 +1,25 @@
+digraph FrozenSplitLeakage {
+
+  rankdir=LR;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  corpus [label="Procedural Board Layouts\n(Opening, Midgame, Queen, Endgame)", fillcolor="#eef2ff"];
+  hash [label="Canonical State Hash + Bucket\nDeduplicate Symmetries", fillcolor="#ecfeff"];
+  train [label="Frozen Train Split\nMulti-Seed PPO/TD-Lambda", fillcolor="#f0fdf4"];
+  val [label="Frozen Validation Split\nEarly Stopping & Ablations", fillcolor="#fff7ed"];
+  test [label="Frozen Held-Out Split\nStrict Zero-Overlap G04 Eval", fillcolor="#fef2f2"];
+  audit [label="Cross-Split Overlap Assert\n0 Shared Hashes Verified", fillcolor="#f0fdf4"];
+  corpus -> hash;
+  hash -> train;
+  hash -> val;
+  hash -> test;
+  train -> audit;
+  val -> audit;
+  test -> audit;
+}

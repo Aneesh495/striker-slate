@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<text x="40" y="34" font-size="20" font-weight="bold" fill="#0f172a">G02 Oracle Agreement and Position RMSE Across 30,000 Scenarios</text>
+<text x="40" y="56" font-size="13" fill="#475569">Overall pocket agreement: 95.41% | Mean RMSE: 3.121 cm | Max E_res: 3.34e-06</text>
+<text x="30" y="129" font-size="12" fill="#1e293b">head-on-two-body</text>
+<rect x="220" y="113" width="340" height="22" fill="#e2e8f0"/>
+<rect x="220" y="113" width="340" height="22" fill="#0f766e"/>
+<text x="568" y="129" font-size="12" fill="#0f172a">100.00%</text>
+<rect x="690" y="113" width="290" height="22" fill="#f1f5f9"/>
+<rect x="690" y="113" width="2" height="22" fill="#2563eb"/>
+<text x="990" y="129" font-size="12" fill="#0f172a">0.016 cm</text>
+<text x="30" y="187" font-size="12" fill="#1e293b">grazing-cut-edge</text>
+<rect x="220" y="171" width="340" height="22" fill="#e2e8f0"/>
+<rect x="220" y="171" width="339" height="22" fill="#0f766e"/>
+<text x="568" y="187" font-size="12" fill="#0f172a">99.79%</text>
+<rect x="690" y="171" width="290" height="22" fill="#f1f5f9"/>
+<rect x="690" y="171" width="5" height="22" fill="#2563eb"/>
+<text x="990" y="187" font-size="12" fill="#0f172a">0.254 cm</text>
+<text x="30" y="245" font-size="12" fill="#1e293b">simultaneous-cluster</text>
+<rect x="220" y="229" width="340" height="22" fill="#e2e8f0"/>
+<rect x="220" y="229" width="305" height="22" fill="#d97706"/>
+<text x="568" y="245" font-size="12" fill="#0f172a">89.81%</text>
+<rect x="690" y="229" width="290" height="22" fill="#f1f5f9"/>
+<rect x="690" y="229" width="141" height="22" fill="#f59e0b"/>
+<text x="990" y="245" font-size="12" fill="#0f172a">7.095 cm</text>
+<text x="30" y="303" font-size="12" fill="#1e293b">full-break-rack</text>
+<rect x="220" y="287" width="340" height="22" fill="#e2e8f0"/>
+<rect x="220" y="287" width="267" height="22" fill="#dc2626"/>
+<text x="568" y="303" font-size="12" fill="#0f172a">78.72%</text>
+<rect x="690" y="287" width="290" height="22" fill="#f1f5f9"/>
+<rect x="690" y="287" width="290" height="22" fill="#dc2626"/>
+<text x="990" y="303" font-size="12" fill="#0f172a">14.517 cm</text>
+<text x="30" y="361" font-size="12" fill="#1e293b">rapid-repeated-bounces</text>
+<rect x="220" y="345" width="340" height="22" fill="#e2e8f0"/>
+<rect x="220" y="345" width="335" height="22" fill="#0f766e"/>
+<text x="568" y="361" font-size="12" fill="#0f172a">98.67%</text>
+<rect x="690" y="345" width="290" height="22" fill="#f1f5f9"/>
+<rect x="690" y="345" width="14" height="22" fill="#2563eb"/>
+<text x="990" y="361" font-size="12" fill="#0f172a">0.736 cm</text>
+<text x="30" y="419" font-size="12" fill="#1e293b">pocket-jaw-grazing</text>
+<rect x="220" y="403" width="340" height="22" fill="#e2e8f0"/>
+<rect x="220" y="403" width="340" height="22" fill="#0f766e"/>
+<text x="568" y="419" font-size="12" fill="#0f172a">100.00%</text>
+<rect x="690" y="403" width="290" height="22" fill="#f1f5f9"/>
+<rect x="690" y="403" width="2" height="22" fill="#2563eb"/>
+<text x="990" y="419" font-size="12" fill="#0f172a">0.000 cm</text>
+<text x="30" y="477" font-size="12" fill="#1e293b">queen-cover-carom</text>
+<rect x="220" y="461" width="340" height="22" fill="#e2e8f0"/>
+<rect x="220" y="461" width="329" height="22" fill="#0f766e"/>
+<text x="568" y="477" font-size="12" fill="#0f172a">96.99%</text>
+<rect x="690" y="461" width="290" height="22" fill="#f1f5f9"/>
+<rect x="690" y="461" width="38" height="22" fill="#2563eb"/>
+<text x="990" y="477" font-size="12" fill="#0f172a">1.943 cm</text>
+<text x="30" y="535" font-size="12" fill="#1e293b">friction-profile-sweep</text>
+<rect x="220" y="519" width="340" height="22" fill="#e2e8f0"/>
+<rect x="220" y="519" width="337" height="22" fill="#0f766e"/>
+<text x="568" y="535" font-size="12" fill="#0f172a">99.28%</text>
+<rect x="690" y="519" width="290" height="22" fill="#f1f5f9"/>
+<rect x="690" y="519" width="8" height="22" fill="#2563eb"/>
+<text x="990" y="535" font-size="12" fill="#0f172a">0.405 cm</text>
+<text x="30" y="596" font-size="12" fill="#475569">Adverse case breakdown across 30,000 runs: Exact/Nominal=24,185, HighTrajectoryDrift=4,437, PocketOutcomeMismatch=1,378.</text>
+</svg>

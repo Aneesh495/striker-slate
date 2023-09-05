@@ -1,0 +1,23 @@
+digraph AcceptanceGateDag {
+
+  rankdir=TB;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  g01 [label="G01: ICF Rules & CSN\n19-Piece Rack, Queen Cover, Replay Hash", fillcolor="#eef2ff"];
+  g02 [label="G02: 30,000+ Physics Oracles\nAnalytic + RK4 Substep Error Check", fillcolor="#ecfeff"];
+  g03 [label="G03: Headless Match & Tournament\nDue Faults + Multi-Seat Integrity", fillcolor="#f0fdf4"];
+  g04 [label="G04: 3-Seed ML Training & Eval\nHeld-Out 200+ Layouts vs Random & Heuristic", fillcolor="#f0fdf4"];
+  g05 [label="G05: Calibration & Origin Audit\nZero-Future-Info Stop-Distance Fit", fillcolor="#fff7ed"];
+  g06 [label="G06: Merkle Evidence Index\nSHA-256 Manifest + Verifier Check", fillcolor="#fef2f2"];
+  g01 -> g06;
+  g02 -> g06;
+  g03 -> g06;
+  g04 -> g06;
+  g05 -> g06;
+}

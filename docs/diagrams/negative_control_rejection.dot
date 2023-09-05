@@ -1,0 +1,18 @@
+digraph NegativeControlRejection {
+
+  rankdir=LR;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  valid [label="Verified Acceptance Bundle\nmanifest.json SHA-256 Valid", fillcolor="#f0fdf4"];
+  tamper [label="4 Semantic Tampering Attacks\n1: Fake Queen Claim\n2: Future Noise Peek\n3: Invalid Rail Bank Path\n4: Altered Pocket Drop Threshold", fillcolor="#fef2f2"];
+  rehash [label="Recompute All manifest.json\nSHA-256 Digests (Naive Bypass)", fillcolor="#fff7ed"];
+  verifier [label="ss-verify Semantic Auditor\nRe-executes Physics, Rules & Leakage Rules", fillcolor="#ecfeff"];
+  reject [label="4 / 4 Rejected\nCryptographic Digests Alone Insufficient", fillcolor="#eef2ff"];
+  valid -> tamper -> rehash -> verifier -> reject;
+}

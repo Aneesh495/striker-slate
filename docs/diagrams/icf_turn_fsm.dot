@@ -1,0 +1,31 @@
+digraph IcfTurnFsm {
+
+  rankdir=TB;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  break [label="Board Opening\nUp to 3 Break Attempts", fillcolor="#eef2ff"];
+  moon [label="Validate Placement\nICF Rejects Moon-Cut Obstruction", fillcolor="#ecfeff"];
+  shot [label="Simulate Deterministic Shot", fillcolor="#f0fdf4"];
+  foul [label="Striker Pocketed\nRecord Due Piece + Return Own Coin", fillcolor="#fef2f2"];
+  queen [label="Queen Pocketed\nEnter PendingCover State", fillcolor="#fff7ed"];
+  cover_ok [label="Immediate Cover Made\nAward Queen (+3) if Score < 22", fillcolor="#f0fdf4"];
+  cover_fail [label="Cover Missed or Foul\nReturn Queen to Center Circle", fillcolor="#fef2f2"];
+  continue [label="Own Coin Pocketed\nSame Seat Retains Turn", fillcolor="#ecfeff"];
+  rotate [label="Pass Turn\nRight-Hand Counter-Clockwise Seat", fillcolor="#eef2ff"];
+  break -> moon -> shot;
+  shot -> foul [label="striker dropped"];
+  shot -> queen [label="queen dropped"];
+  shot -> continue [label="own coin dropped"];
+  shot -> rotate [label="no drop / opp only"];
+  queen -> cover_ok [label="own coin in same or next shot"];
+  queen -> cover_fail [label="no valid cover"];
+  foul -> rotate;
+  cover_ok -> continue;
+  cover_fail -> rotate;
+}

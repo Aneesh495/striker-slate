@@ -1,0 +1,19 @@
+digraph FixedPointDeterminism {
+
+  rankdir=LR;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  input [label="JSON / f64 ShotIntent\nfrom_f64_checked", fillcolor="#eef2ff"];
+  q28 [label="Q28.35 Signed Fixed\n1 raw = 2^-35 cm (~2.91e-11)", fillcolor="#ecfeff"];
+  cordic [label="60-Iteration Integer CORDIC\nsin / cos / atan2 / sqrt", fillcolor="#ecfeff"];
+  step [label="State & Impulse Updates\ni128 Multiply/Divide Round", fillcolor="#f0fdf4"];
+  hash [label="Canonical Serialization\nFNV-1a Step + SHA-256 Digest", fillcolor="#fff7ed"];
+  cross [label="Bit-Identical Replay\nx86_64 == arm64", fillcolor="#fef2f2"];
+  input -> q28 -> cordic -> step -> hash -> cross;
+}

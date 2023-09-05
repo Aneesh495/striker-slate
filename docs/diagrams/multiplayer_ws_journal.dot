@@ -1,0 +1,19 @@
+digraph MultiplayerWsJournal {
+
+  rankdir=LR;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  client [label="Browser UI / API Client\nseq_id + Room Auth Token", fillcolor="#eef2ff"];
+  rate [label="Sliding-Window Rate Limiter\n+ Idempotency Cache", fillcolor="#ecfeff"];
+  room [label="Authoritative Room State\nss-rules + ss-physics", fillcolor="#f0fdf4"];
+  journal [label="Append-Only Frame Journal\nCRC + Truncated-Tail Recovery", fillcolor="#fff7ed"];
+  ws [label="WebSocket / Poll Broadcast\n+ Delayed Spectator Feed", fillcolor="#fef2f2"];
+  client -> rate -> room -> journal;
+  room -> ws -> client;
+}

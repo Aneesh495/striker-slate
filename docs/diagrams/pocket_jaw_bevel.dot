@@ -1,0 +1,22 @@
+digraph PocketJawBevel {
+
+  rankdir=TB;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  approach [label="Coin Center Within Pocket Quadrant\nx, y near +/-34.40 cm", fillcolor="#eef2ff"];
+  fillet [label="Corner Jaw Fillet Geometry\n2.60 cm Inner Corner Fillet", fillcolor="#ecfeff"];
+  drop [label="Pocket Capture Check\nRadius < 2.225 cm and Speed < Lip Cap", fillcolor="#f0fdf4"];
+  lip [label="High-Speed Grazing Shot\nBevel Deflection & Velocity Bounce", fillcolor="#fff7ed"];
+  potted [label="Piece Marked Pocketed\nTriggered Rule FSM Update", fillcolor="#fef2f2"];
+  live [label="Piece Stays On Board\nUpdated Spin & Trajectory", fillcolor="#eef2ff"];
+  approach -> fillet -> drop;
+  drop -> potted [label="captured"];
+  drop -> lip [label="rim grazing"];
+  lip -> live;
+}

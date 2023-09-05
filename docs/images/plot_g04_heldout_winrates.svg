@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<text x="40" y="34" font-size="20" font-weight="bold" fill="#0f172a">G04 Held-Out Win Rates Across 200 Unseen Layouts</text>
+<line x1="665" y1="95" x2="665" y2="535" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="28" y="117" font-size="11" fill="#1e293b">seed 101 | GeometricBaseline | deterministic</text>
+<line x1="709" y1="113" x2="798" y2="113" stroke="#0284c7" stroke-width="3"/>
+<circle cx="755" cy="113" r="5" fill="#0284c7"/>
+<text x="808" y="117" font-size="11" fill="#0f172a">63.5%</text>
+<text x="28" y="154" font-size="11" fill="#1e293b">seed 101 | GeometricBaseline | noisy-club</text>
+<line x1="640" y1="150" x2="733" y2="150" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="687" cy="150" r="5" fill="#7c3aed"/>
+<text x="743" y="154" font-size="11" fill="#0f172a">53.3%</text>
+<text x="28" y="190" font-size="11" fill="#1e293b">seed 101 | EqualBudgetGreedy | deterministic</text>
+<line x1="709" y1="186" x2="798" y2="186" stroke="#0284c7" stroke-width="3"/>
+<circle cx="755" cy="186" r="5" fill="#0284c7"/>
+<text x="808" y="190" font-size="11" fill="#0f172a">63.5%</text>
+<text x="28" y="227" font-size="11" fill="#1e293b">seed 101 | EqualBudgetGreedy | noisy-club</text>
+<line x1="640" y1="223" x2="733" y2="223" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="687" cy="223" r="5" fill="#7c3aed"/>
+<text x="743" y="227" font-size="11" fill="#0f172a">53.3%</text>
+<text x="28" y="264" font-size="11" fill="#1e293b">seed 202 | GeometricBaseline | deterministic</text>
+<line x1="702" y1="260" x2="791" y2="260" stroke="#0284c7" stroke-width="3"/>
+<circle cx="748" cy="260" r="5" fill="#0284c7"/>
+<text x="801" y="264" font-size="11" fill="#0f172a">62.5%</text>
+<text x="28" y="300" font-size="11" fill="#1e293b">seed 202 | GeometricBaseline | noisy-club</text>
+<line x1="640" y1="296" x2="733" y2="296" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="687" cy="296" r="5" fill="#7c3aed"/>
+<text x="743" y="300" font-size="11" fill="#0f172a">53.3%</text>
+<text x="28" y="337" font-size="11" fill="#1e293b">seed 202 | EqualBudgetGreedy | deterministic</text>
+<line x1="702" y1="333" x2="791" y2="333" stroke="#0284c7" stroke-width="3"/>
+<circle cx="748" cy="333" r="5" fill="#0284c7"/>
+<text x="801" y="337" font-size="11" fill="#0f172a">62.5%</text>
+<text x="28" y="374" font-size="11" fill="#1e293b">seed 202 | EqualBudgetGreedy | noisy-club</text>
+<line x1="640" y1="370" x2="733" y2="370" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="687" cy="370" r="5" fill="#7c3aed"/>
+<text x="743" y="374" font-size="11" fill="#0f172a">53.3%</text>
+<text x="28" y="410" font-size="11" fill="#1e293b">seed 303 | GeometricBaseline | deterministic</text>
+<line x1="694" y1="406" x2="784" y2="406" stroke="#0284c7" stroke-width="3"/>
+<circle cx="740" cy="406" r="5" fill="#0284c7"/>
+<text x="794" y="410" font-size="11" fill="#0f172a">61.3%</text>
+<text x="28" y="447" font-size="11" fill="#1e293b">seed 303 | GeometricBaseline | noisy-club</text>
+<line x1="657" y1="443" x2="749" y2="443" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="704" cy="443" r="5" fill="#7c3aed"/>
+<text x="759" y="447" font-size="11" fill="#0f172a">55.8%</text>
+<text x="28" y="484" font-size="11" fill="#1e293b">seed 303 | EqualBudgetGreedy | deterministic</text>
+<line x1="694" y1="480" x2="784" y2="480" stroke="#0284c7" stroke-width="3"/>
+<circle cx="740" cy="480" r="5" fill="#0284c7"/>
+<text x="794" y="484" font-size="11" fill="#0f172a">61.3%</text>
+<text x="28" y="520" font-size="11" fill="#1e293b">seed 303 | EqualBudgetGreedy | noisy-club</text>
+<line x1="657" y1="516" x2="749" y2="516" stroke="#7c3aed" stroke-width="3"/>
+<circle cx="704" cy="516" r="5" fill="#7c3aed"/>
+<text x="759" y="520" font-size="11" fill="#0f172a">55.8%</text>
+<text x="40" y="600" font-size="12" fill="#475569">Mean win rate across all 12 seed/opponent/regime checks: 58.30% | Deterministic avg > Noisy-club avg</text>
+</svg>

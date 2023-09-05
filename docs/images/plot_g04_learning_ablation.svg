@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560" style="background:#ffffff;font-family:Helvetica,Arial,sans-serif;">
+<text x="40" y="34" font-size="20" font-weight="bold" fill="#0f172a">G04 Multi-Seed Value Loss and Controlled Ablation</text>
+<rect x="80" y="105" width="500" height="360" fill="none" stroke="#cbd5e1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="3" points="100,221 192,173 284,325 376,316 468,365 560,363"/>
+<polyline fill="none" stroke="#0d9488" stroke-width="3" points="100,163 192,230 284,334 376,355 468,392 560,380"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="3" points="100,186 192,229 284,381 376,366 468,375 560,348"/>
+<rect x="650" y="105" width="400" height="360" fill="none" stroke="#cbd5e1"/>
+<rect x="690" y="435" width="80" height="0" fill="#0284c7"/>
+<text x="700" y="429" font-size="11" fill="#0f172a">0.0%</text>
+<text x="684" y="485" font-size="10" fill="#1e293b">random-init-unt</text>
+<rect x="810" y="263" width="80" height="172" fill="#0284c7"/>
+<text x="820" y="257" font-size="11" fill="#0f172a">20.8%</text>
+<text x="804" y="485" font-size="10" fill="#1e293b">stage1-only</text>
+<rect x="930" y="228" width="80" height="207" fill="#0284c7"/>
+<text x="940" y="222" font-size="11" fill="#0f172a">25.0%</text>
+<text x="924" y="485" font-size="10" fill="#1e293b">full-3stage-cur</text>
+</svg>

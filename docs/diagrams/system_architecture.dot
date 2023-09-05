@@ -1,0 +1,54 @@
+digraph SystemArchitecture {
+
+  rankdir=TB;
+  bgcolor="#ffffff";
+  pad="0.25";
+  nodesep="0.38";
+  ranksep="0.55";
+  fontname="Helvetica Neue,Helvetica,Arial,sans-serif";
+  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#334155", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=11, margin="0.14,0.09"];
+  edge [color="#475569", fontname="Helvetica Neue,Helvetica,Arial,sans-serif", fontsize=9.5, arrowsize=0.8];
+
+  subgraph cluster_core {
+    label="Deterministic Simulation Core";
+    color="#94a3b8"; style="dashed";
+    math [label="ss-math\nQ28.35 Fixed, CORDIC, ChaCha8, Stats", fillcolor="#eef2ff"];
+    rules [label="ss-rules\nBoardSpec, ICF FSM, CSN, Puzzles", fillcolor="#eef2ff"];
+    physics [label="ss-physics\nSwept TOI, PGS Passivity, Spin", fillcolor="#eef2ff"];
+  }
+  subgraph cluster_research {
+    label="Oracle, Calibration & Decision Layers";
+    color="#94a3b8"; style="dashed";
+    oracle [label="ss-oracle\nClosed-Form & RK4 Reference", fillcolor="#ecfeff"];
+    calibrate [label="ss-calibrate\nOrigin Isolation & DLT Fit", fillcolor="#ecfeff"];
+    search [label="ss-search\nCandidates, CRN CEM, Endgame DP", fillcolor="#f0fdf4"];
+    learn [label="ss-learn\nDeepSets Value/Success Critic", fillcolor="#f0fdf4"];
+  }
+  subgraph cluster_delivery {
+    label="Verification, Network & UI";
+    color="#94a3b8"; style="dashed";
+    verify [label="ss-verify\nG01-G06 Campaign & Neg Controls", fillcolor="#fff7ed"];
+    net [label="ss-net\nHTTP/WS Rooms & Append Journal", fillcolor="#fff7ed"];
+    cli [label="ss-cli\nstriker-slate Binary", fillcolor="#fef2f2"];
+    web [label="web/\nTypeScript Canvas & Coach UI", fillcolor="#fef2f2"];
+  }
+  math -> rules;
+  math -> physics;
+  rules -> physics;
+  physics -> oracle;
+  physics -> calibrate;
+  physics -> search;
+  rules -> search;
+  search -> learn;
+  learn -> search [style=dashed, label="heuristic priors"];
+  oracle -> verify;
+  calibrate -> verify;
+  learn -> verify;
+  search -> verify;
+  rules -> net;
+  physics -> net;
+  search -> net;
+  verify -> cli;
+  net -> cli;
+  net -> web [label="HTTP JSON + WS"];
+}
