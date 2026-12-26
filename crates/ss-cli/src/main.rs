@@ -51,6 +51,69 @@ fn write_json(path: &Path, val: &impl serde::Serialize) -> Result<(), String> {
     fs::write(path, bytes).map_err(|e| e.to_string())
 }
 
+
+fn validate_cli_flags(args: &[String]) -> Result<(), String> {
+    const VALUE_FLAGS: &[&str] = &[
+        "--scenarios",
+        "--dt",
+        "--out-dir",
+        "--seeds",
+        "--games",
+        "--physical-csv",
+        "--bundle",
+        "--out",
+        "--plies",
+        "--file",
+        "--preset",
+        "--shots",
+        "--oracle",
+        "--rounds",
+        "--host",
+        "--port",
+        "--web-dir",
+        "--journal-dir",
+    ];
+    const SWITCHES: &[&str] = &["--doubles"];
+    let mut i = 2;
+    while i < args.len() {
+        let arg = args[i].as_str();
+        if SWITCHES.contains(&arg) {
+            i += 1;
+            continue;
+        }
+        if VALUE_FLAGS.contains(&arg) {
+            let Some(value) = args.get(i + 1) else {
+                return Err(format!("missing value for {arg}"));
+            };
+            if value.starts_with('-') && value.parse::<f64>().is_err() {
+                return Err(format!("missing value for {arg}"));
+            }
+            match arg {
+                "--scenarios" | "--seeds" | "--games" | "--plies" | "--shots" | "--oracle" | "--rounds" => {
+                    value.parse::<u64>().map_err(|_| format!("invalid value for {arg}: {value}"))?;
+                }
+                "--port" => {
+                    value.parse::<u16>().map_err(|_| format!("invalid value for {arg}: {value}"))?;
+                }
+                "--dt" => {
+                    let parsed: f64 = value.parse().map_err(|_| format!("invalid value for {arg}: {value}"))?;
+                    if !parsed.is_finite() || parsed <= 0.0 {
+                        return Err(format!("invalid value for {arg}: {value}"));
+                    }
+                }
+                _ => {}
+            }
+            i += 2;
+            continue;
+        }
+        if arg.starts_with('-') {
+            return Err(format!("unknown option `{arg}`"));
+        }
+        i += 1;
+    }
+    Ok(())
+}
+
 fn print_usage() {
     println!(
         "striker-slate CLI (schema v1)\n\n\
@@ -90,6 +153,18 @@ fn main() -> ExitCode {
     }
 
     let cmd = args[1].as_str();
+    if matches!(cmd, "--help" | "-h" | "help") {
+        print_usage();
+        return ExitCode::SUCCESS;
+    }
+    if args.iter().skip(1).any(|arg| arg == "--help" || arg == "-h") {
+        print_usage();
+        return ExitCode::SUCCESS;
+    }
+    if let Err(msg) = validate_cli_flags(&args) {
+        eprintln!("error: {msg}");
+        return ExitCode::FAILURE;
+    }
     let spec = BoardSpec::icf_standard();
     let res: Result<(), String> = match cmd {
         "doctor" => {
