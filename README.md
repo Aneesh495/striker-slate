@@ -12,6 +12,10 @@ Deterministic continuous-contact Carrom simulation engine, Indian Carrom Federat
 - **Oracle Validation, Origin-Isolated Calibration, and Semantic Audits (`ss-oracle`, `ss-calibrate`, `ss-verify`)**: Benchmarks physics against `30,000` analytical and RK4 scenarios, separates `Synthetic` from `RealPhysicalTrial` calibration measurements, and audits verification bundles semantically against four tamper controls whose SHA-256 hashes are deliberately recomputed.
 - **Authoritative Tabletop Server and TypeScript Arena (`ss-net`, `web/`)**: Serves all 5 play modes (`local-hot-seat` singles & doubles, `private-online-pvp`, `solo-pve`, `training-puzzle`, `bot-vs-bot`) over HTTP/WebSocket with idempotent `seq` deduplication, crash-safe CRC journals, tactical coach analysis, and live Carrom Shot Notation (CSN) replay inspection.
 
+## Browser-native doubles arena
+
+The Pages build in `web/browser/` compiles the original `ss-math`, `ss-physics` and `ss-rules` crates into WebAssembly. It supports local four-seat ICF doubles, native striker placement, deterministic strokes, rule adjudication and downloadable shot receipts. It is separate from the full network-enabled tabletop service; AI, rooms and tournament verification are not exposed. Build with `sh web/browser/build.sh` after installing Rust's `wasm32-unknown-unknown` target and wasm-bindgen CLI 0.2.105, then serve `web/browser/site/` with any static HTTP server.
+
 ## System Architecture
 
 ![Striker Slate Layered System Architecture](docs/images/system_architecture.svg)

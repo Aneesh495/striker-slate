@@ -8,3 +8,4 @@ evidence/
 __pycache__/
 *.pyc
 dist_pkg/
+web/browser/site/

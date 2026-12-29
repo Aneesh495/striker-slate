@@ -1,0 +1,1 @@
+import init,{Arena} from './pkg/striker_slate_browser.js';let ready=init().then(()=>new Arena());self.onmessage=async({data})=>{try{const arena=await ready;self.postMessage({id:data.id,...JSON.parse(arena.dispatch(data.command,JSON.stringify(data.input||{})))});}catch(error){self.postMessage({id:data.id,error:String(error)});}};
